@@ -365,30 +365,41 @@
           </div>
 
           <!-- Product Picker Card -->
-          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-3.5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <h3 class="font-bold text-slate-800 text-base">إضافة منتجات للفاتورة</h3>
-              <div class="flex flex-wrap gap-1.5" id="invBrandFilterChips"></div>
+              <h3 class="font-bold text-slate-800 text-base">إضافة أصناف للفاتورة (علبة أو كرتونة)</h3>
+              <div class="relative w-full sm:w-64">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
+                <input id="invProductSearchInput" type="text" placeholder="بحث سريع (هوهوز، مولتو، بسكريم...)" class="w-full rounded-xl border border-slate-300 pr-9 pl-3 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
             </div>
+            <div class="flex flex-wrap gap-1.5" id="invBrandFilterChips"></div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-              <div class="sm:col-span-5">
-                <label class="block text-xs font-bold text-slate-600 mb-1">المنتج</label>
-                <select id="invProductSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"></select>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+              <div class="sm:col-span-4">
+                <label class="block text-xs font-bold text-slate-600 mb-1">الصنف</label>
+                <select id="invProductSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"></select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-600 mb-1">البيع بالـ</label>
+                <select id="invUnitSelect" class="w-full rounded-xl border border-sky-400 bg-sky-50/50 px-2.5 py-2.5 text-xs font-extrabold text-sky-900 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                  <option value="كرتونة">كرتونة</option>
+                  <option value="علبة">علبة</option>
+                </select>
               </div>
               <div class="sm:col-span-2">
                 <label class="block text-xs font-bold text-slate-600 mb-1">الكمية</label>
-                <input id="invQtyInput" type="number" min="1" step="1" value="1" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-              </div>
-              <div class="sm:col-span-3">
-                <label class="block text-xs font-bold text-slate-600 mb-1 flex items-center justify-between">
-                  <span>سعر الوحدة (ج.م)</span>
-                  <span id="invPriceBadge" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-bold">افتراضي</span>
-                </label>
-                <input id="invUnitPriceInput" type="number" min="0" step="0.5" class="w-full rounded-xl border border-emerald-400 bg-emerald-50/40 px-3 py-2.5 text-sm font-extrabold text-emerald-900 text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <input id="invQtyInput" type="number" min="1" step="1" value="1" class="w-full rounded-xl border border-slate-300 px-2.5 py-2.5 text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               </div>
               <div class="sm:col-span-2">
-                <button id="invAddItemBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold flex items-center justify-center gap-1.5 transition">
+                <label class="block text-xs font-bold text-slate-600 mb-1 flex items-center justify-between gap-1">
+                  <span>السعر</span>
+                  <span id="invPriceBadge" class="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-bold truncate">افتراضي</span>
+                </label>
+                <input id="invUnitPriceInput" type="number" min="0" step="0.5" class="w-full rounded-xl border border-emerald-400 bg-emerald-50/40 px-2 py-2.5 text-sm font-extrabold text-emerald-900 text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div class="sm:col-span-2">
+                <button id="invAddItemBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold flex items-center justify-center gap-1 transition">
                   <i data-lucide="plus" class="w-4 h-4"></i>
                   <span>إضافة</span>
                 </button>
@@ -410,12 +421,13 @@
               <table class="w-full text-sm text-right">
                 <thead class="bg-slate-50 text-slate-500 text-xs">
                   <tr>
-                    <th class="px-4 py-3 font-bold">#</th>
-                    <th class="px-4 py-3 font-bold">الصنف والبراند</th>
-                    <th class="px-4 py-3 font-bold text-center">الكمية</th>
-                    <th class="px-4 py-3 font-bold text-center">سعر الوحدة (قابل للتعديل)</th>
-                    <th class="px-4 py-3 font-bold">الإجمالي</th>
-                    <th class="px-4 py-3 font-bold text-center">حذف</th>
+                    <th class="px-3 py-3 font-bold">#</th>
+                    <th class="px-3 py-3 font-bold">الصنف والشركة</th>
+                    <th class="px-3 py-3 font-bold text-center">الوحدة</th>
+                    <th class="px-3 py-3 font-bold text-center">الكمية</th>
+                    <th class="px-3 py-3 font-bold text-center">سعر الوحدة</th>
+                    <th class="px-3 py-3 font-bold">الإجمالي</th>
+                    <th class="px-3 py-3 font-bold text-center">حذف</th>
                   </tr>
                 </thead>
                 <tbody id="invItemsBody" class="divide-y divide-slate-100"></tbody>
@@ -625,11 +637,11 @@
           <table class="w-full text-sm text-right">
             <thead class="bg-slate-50 text-slate-500 text-xs">
               <tr>
-                <th class="px-4 py-3.5 font-bold">البراند</th>
-                <th class="px-4 py-3.5 font-bold">اسم المنتج</th>
-                <th class="px-4 py-3.5 font-bold">الوحدة</th>
-                <th class="px-4 py-3.5 font-bold">السعر الافتراضي</th>
-                <th class="px-4 py-3.5 font-bold">أسعار خاصة لعملاء</th>
+                <th class="px-4 py-3.5 font-bold">الشركة / البراند</th>
+                <th class="px-4 py-3.5 font-bold">اسم الصنف</th>
+                <th class="px-4 py-3.5 font-bold">سعر العلبة الافتراضي</th>
+                <th class="px-4 py-3.5 font-bold">سعر الكرتونة الافتراضي</th>
+                <th class="px-4 py-3.5 font-bold">أسعار مثبتة لعملاء</th>
                 <th class="px-4 py-3.5 font-bold text-center">إجراءات</th>
               </tr>
             </thead>
@@ -808,131 +820,50 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
 
   <script>
     (function () {
-      const STORAGE_KEY = 'safwat_food_erp_v1';
+      const STORAGE_KEY = 'safwat_food_erp_v2';
       const CLOUD_CFG_KEY = 'safwat_food_erp_cloud_cfg_v1';
 
       // ==================== INITIAL SEED DATA ====================
       function getSeedData() {
         return {
-          brands: ['أولكر', 'فري', 'توتو', 'الشمعدان', 'إيديتا'],
-          products: [
-            // أولكر
-            { id: 'p-ulker-1', brand: 'أولكر', name: 'كرتونة بسكوت أولكر سادة شاي (12 علبة)', unit: 'كرتونة', defaultPrice: 260 },
-            { id: 'p-ulker-2', brand: 'أولكر', name: 'كرتونة أولكر بسكريم شوكولاتة', unit: 'كرتونة', defaultPrice: 310 },
-            { id: 'p-ulker-3', brand: 'أولكر', name: 'كرتونة أولكر هالي مارشميلو', unit: 'كرتونة', defaultPrice: 295 },
-            { id: 'p-ulker-4', brand: 'أولكر', name: 'كرتونة أولكر شوكو ساندوتش', unit: 'كرتونة', defaultPrice: 280 },
-            { id: 'p-ulker-5', brand: 'أولكر', name: 'كرتونة أولكر بيمبو', unit: 'كرتونة', defaultPrice: 270 },
-            { id: 'p-ulker-6', brand: 'أولكر', name: 'كرتونة أولكر كوكيز قطع شوكولاتة', unit: 'كرتونة', defaultPrice: 325 },
-            { id: 'p-ulker-7', brand: 'أولكر', name: 'كرتونة أولكر ويفر بندق', unit: 'كرتونة', defaultPrice: 245 },
-            { id: 'p-ulker-8', brand: 'أولكر', name: 'كرتونة أولكر كراكرز مملح', unit: 'كرتونة', defaultPrice: 230 },
-            { id: 'p-ulker-9', brand: 'أولكر', name: 'كرتونة أولكر أولالا كيك', unit: 'كرتونة', defaultPrice: 340 },
-            { id: 'p-ulker-10', brand: 'أولكر', name: 'كرتونة أولكر ميني بسكريم', unit: 'كرتونة', defaultPrice: 290 },
-            // فري
-            { id: 'p-ferry-1', brand: 'فري', name: 'كرتونة بسكوت فري سادة كبير', unit: 'كرتونة', defaultPrice: 185 },
-            { id: 'p-ferry-2', brand: 'فري', name: 'كرتونة بسكوت فري سادة وسط', unit: 'كرتونة', defaultPrice: 165 },
-            { id: 'p-ferry-3', brand: 'فري', name: 'كرتونة بسكوت فري سادة ميني', unit: 'كرتونة', defaultPrice: 145 },
-            { id: 'p-ferry-4', brand: 'فري', name: 'كرتونة بسكوت فري بالقمح الكامل', unit: 'كرتونة', defaultPrice: 195 },
-            { id: 'p-ferry-5', brand: 'فري', name: 'كرتونة بسكوت فري بالكاكاو', unit: 'كرتونة', defaultPrice: 190 },
-            { id: 'p-ferry-6', brand: 'فري', name: 'كرتونة بسكوت فري باللبن والفانيليا', unit: 'كرتونة', defaultPrice: 180 },
-            // توتو
-            { id: 'p-toto-1', brand: 'توتو', name: 'كرتونة توتو كيك شوكولاتة', unit: 'كرتونة', defaultPrice: 215 },
-            { id: 'p-toto-2', brand: 'توتو', name: 'كرتونة توتو كيك فانيليا', unit: 'كرتونة', defaultPrice: 210 },
-            { id: 'p-toto-3', brand: 'توتو', name: 'كرتونة توتو كرواسون شوكولاتة', unit: 'كرتونة', defaultPrice: 240 },
-            { id: 'p-toto-4', brand: 'توتو', name: 'كرتونة توتو ويفر محشي كريمة', unit: 'كرتونة', defaultPrice: 195 },
-            { id: 'p-toto-5', brand: 'توتو', name: 'كرتونة توتو بسكوت شوكولاتة', unit: 'كرتونة', defaultPrice: 205 },
-            // الشمعدان
-            { id: 'p-sham-1', brand: 'الشمعدان', name: 'كرتونة ويفر الشمعدان شوكولاتة', unit: 'كرتونة', defaultPrice: 220 },
-            { id: 'p-sham-2', brand: 'الشمعدان', name: 'كرتونة الشمعدان كاتاكيتو', unit: 'كرتونة', defaultPrice: 255 },
-            { id: 'p-sham-3', brand: 'الشمعدان', name: 'كرتونة الشمعدان بولو ويفر', unit: 'كرتونة', defaultPrice: 235 },
-            { id: 'p-sham-4', brand: 'الشمعدان', name: 'كرتونة ويفر الشمعدان فانيليا', unit: 'كرتونة', defaultPrice: 215 },
-            { id: 'p-sham-5', brand: 'الشمعدان', name: 'كرتونة الشمعدان بندق كرانش', unit: 'كرتونة', defaultPrice: 265 },
-            // إيديتا
-            { id: 'p-edita-1', brand: 'إيديتا', name: 'كرتونة مولتو شوكولاتة (إيديتا)', unit: 'كرتونة', defaultPrice: 310 },
-            { id: 'p-edita-2', brand: 'إيديتا', name: 'كرتونة مولتو جبنة فيتا (إيديتا)', unit: 'كرتونة', defaultPrice: 300 },
-            { id: 'p-edita-3', brand: 'إيديتا', name: 'كرتونة هوهوز شوكولاتة (إيديتا)', unit: 'كرتونة', defaultPrice: 275 },
-            { id: 'p-edita-4', brand: 'إيديتا', name: 'كرتونة توينكيز فانيليا (إيديتا)', unit: 'كرتونة', defaultPrice: 280 },
-            { id: 'p-edita-5', brand: 'إيديتا', name: 'كرتونة تودو كيك براونيز', unit: 'كرتونة', defaultPrice: 290 },
-            { id: 'p-edita-6', brand: 'إيديتا', name: 'كرتونة بيك رولز بالملح والكمون', unit: 'كرتونة', defaultPrice: 240 },
-            { id: 'p-edita-7', brand: 'إيديتا', name: 'كرتونة فريسكا ويفر أصابع', unit: 'كرتونة', defaultPrice: 250 },
-          ],
+          brands: ["إديتا", "أولكر", "شمعدان", "فيري", "تاوتاو", "لمبادا", "كابري", "أوريو", "بسكو مصر", "جوردينا", "سمارة", "أصناف متنوعة"],
+          products: [{"id": "p-1", "brand": "إديتا", "name": "هوهوز 10ج أزرق", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-2", "brand": "إديتا", "name": "هوهوز 10ج مكس", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-3", "brand": "إديتا", "name": "هوهوز 10ج غير مغطي شوكولاتة وفراولة", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-4", "brand": "إديتا", "name": "هوهوز 5ج أزرق", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-5", "brand": "إديتا", "name": "هوهوز 5ج غير مغطي فراولة وشوكولاتة", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-6", "brand": "إديتا", "name": "تونكز 5ج كريمة", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-7", "brand": "إديتا", "name": "هوهوز فاملي", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-8", "brand": "إديتا", "name": "تونكز 5ج فراولة وشوكولاتة", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-9", "brand": "إديتا", "name": "تونكز 10ج كريمة", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-10", "brand": "إديتا", "name": "تونكز 10ج فراولة وشوكولاتة", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-11", "brand": "إديتا", "name": "تونكز 10ج دوو نص ونص", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-12", "brand": "إديتا", "name": "تونكز فاملي", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-13", "brand": "إديتا", "name": "مولتو 20ج قطع", "defaultPriceBox": 200, "defaultPriceCarton": 1200}, {"id": "p-14", "brand": "إديتا", "name": "مولتو 20ج قطعة واحدة", "defaultPriceBox": 200, "defaultPriceCarton": 1200}, {"id": "p-15", "brand": "إديتا", "name": "مولتو 15ج قطع شوكولاتة", "defaultPriceBox": 150, "defaultPriceCarton": 900}, {"id": "p-16", "brand": "إديتا", "name": "مولتو 15ج قطع فراولة", "defaultPriceBox": 150, "defaultPriceCarton": 900}, {"id": "p-17", "brand": "إديتا", "name": "مولتو 15ج قطع مكس فراولة", "defaultPriceBox": 150, "defaultPriceCarton": 900}, {"id": "p-18", "brand": "إديتا", "name": "مولتو 15ج قطع مكس شوكولاتة", "defaultPriceBox": 150, "defaultPriceCarton": 900}, {"id": "p-19", "brand": "إديتا", "name": "مولتو 15ج قطعة واحدة شوكولاتة", "defaultPriceBox": 150, "defaultPriceCarton": 900}, {"id": "p-20", "brand": "إديتا", "name": "مولتو 15ج قطعة واحدة فراولة", "defaultPriceBox": 150, "defaultPriceCarton": 900}, {"id": "p-21", "brand": "إديتا", "name": "مولتو 15ج قطعة واحدة مكس شوكولاتة", "defaultPriceBox": 150, "defaultPriceCarton": 900}, {"id": "p-22", "brand": "إديتا", "name": "مولتو 5ج قطعة واحدة مكس شوكولاتة", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-23", "brand": "إديتا", "name": "مولتو 5ج قطعة واحدة مكس فراولة", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-24", "brand": "إديتا", "name": "مولتو 10ج قطعة واحدة شوكولاتة", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-25", "brand": "إديتا", "name": "مولتو 10ج قطعة واحدة مكس شوكولاتة", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-26", "brand": "إديتا", "name": "مولتو 10ج قطعة واحدة مكس فراولة", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-27", "brand": "إديتا", "name": "مولتو 10ج قطعة واحدة فراولة", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-28", "brand": "إديتا", "name": "مولتو 10ج قطع شوكولاتة", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-29", "brand": "إديتا", "name": "مولتو 10ج قطع فراولة", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-30", "brand": "إديتا", "name": "مولتو 10ج قطع مكس شوكولاتة", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-31", "brand": "إديتا", "name": "مولتو 10ج قطع مكس فراولة", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-32", "brand": "إديتا", "name": "مولتو تويست 25ج شوكولاتة", "defaultPriceBox": 250, "defaultPriceCarton": 1500}, {"id": "p-33", "brand": "إديتا", "name": "مولتو تويست 25ج فراولة", "defaultPriceBox": 250, "defaultPriceCarton": 1500}, {"id": "p-34", "brand": "إديتا", "name": "تودو بومب", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-35", "brand": "إديتا", "name": "تودو براوني", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-36", "brand": "أولكر", "name": "بسكريم 10ج", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-37", "brand": "أولكر", "name": "بسكريم 5ج", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-38", "brand": "أولكر", "name": "بسكريم 15ج", "defaultPriceBox": 150, "defaultPriceCarton": 900}, {"id": "p-39", "brand": "أولكر", "name": "فنجر 5ج", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-40", "brand": "أولكر", "name": "فنجر 10ج", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-41", "brand": "أولكر", "name": "فنجر كاكاو", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-42", "brand": "أولكر", "name": "اولكر شاي 5ج", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-43", "brand": "أولكر", "name": "اولكر بلح 5ج", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-44", "brand": "أولكر", "name": "اولكر بلح 7ج", "defaultPriceBox": 70, "defaultPriceCarton": 420}, {"id": "p-45", "brand": "أولكر", "name": "اولكر بلح 10ج", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-46", "brand": "أولكر", "name": "شوفان 5ج", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-47", "brand": "أولكر", "name": "شوفان 10ج عادي", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-48", "brand": "أولكر", "name": "شوفان 10ج شوكولاتة", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-49", "brand": "أولكر", "name": "شوفان 15ج شوكولاتة", "defaultPriceBox": 150, "defaultPriceCarton": 900}, {"id": "p-50", "brand": "أولكر", "name": "هالي 10ج", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-51", "brand": "أولكر", "name": "هالي 15ج", "defaultPriceBox": 150, "defaultPriceCarton": 900}, {"id": "p-52", "brand": "أولكر", "name": "بلركس 5ج", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-53", "brand": "أولكر", "name": "بلوكين", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-54", "brand": "أولكر", "name": "بلوكس 15ج", "defaultPriceBox": 150, "defaultPriceCarton": 900}, {"id": "p-55", "brand": "أولكر", "name": "بلوكس 10ج", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-56", "brand": "شمعدان", "name": "شمعدان 10ج أحمر", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-57", "brand": "شمعدان", "name": "شمعدان 10ج أصفر", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-58", "brand": "شمعدان", "name": "شمعدان 10ج أخضر", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-59", "brand": "شمعدان", "name": "شمعدان 5ج أحمر", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-60", "brand": "شمعدان", "name": "شمعدان 5ج أصفر", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-61", "brand": "شمعدان", "name": "شمعدان 5ج أخضر", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-62", "brand": "شمعدان", "name": "نواعم", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-63", "brand": "شمعدان", "name": "شمعدان هيرو", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-64", "brand": "شمعدان", "name": "ريف شمعدان دايت", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-65", "brand": "شمعدان", "name": "ريف شمعدان عادي", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-66", "brand": "شمعدان", "name": "كتاكيتو", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-67", "brand": "فيري", "name": "فيري 5ج", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-68", "brand": "فيري", "name": "فيري 10ج", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-69", "brand": "فيري", "name": "فيري زبدة", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-70", "brand": "فيري", "name": "فيري كاكاو", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-71", "brand": "فيري", "name": "فيري 15ج", "defaultPriceBox": 150, "defaultPriceCarton": 900}, {"id": "p-72", "brand": "تاوتاو", "name": "تاوتاو x2 أزرق وأصفر", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-73", "brand": "تاوتاو", "name": "تاوتاو بايتس", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-74", "brand": "تاوتاو", "name": "تاوتاو كليك", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-75", "brand": "تاوتاو", "name": "تاوتاو تيريو", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-76", "brand": "لمبادا", "name": "لمبادا 5ج", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-77", "brand": "لمبادا", "name": "لمبادا 10ج", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-78", "brand": "كابري", "name": "كلورتس 1.5ج", "defaultPriceBox": 35, "defaultPriceCarton": 210}, {"id": "p-79", "brand": "كابري", "name": "كلورتس 2ج", "defaultPriceBox": 20, "defaultPriceCarton": 120}, {"id": "p-80", "brand": "كابري", "name": "تشيكليتس 1ج", "defaultPriceBox": 35, "defaultPriceCarton": 210}, {"id": "p-81", "brand": "كابري", "name": "ترايدنت 1.5ج", "defaultPriceBox": 35, "defaultPriceCarton": 210}, {"id": "p-82", "brand": "كابري", "name": "ترايدنت 2ج", "defaultPriceBox": 20, "defaultPriceCarton": 120}, {"id": "p-83", "brand": "كابري", "name": "مندولين 5ج", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-84", "brand": "كابري", "name": "مندولين 10ج", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-85", "brand": "أوريو", "name": "اوريو 15ج", "defaultPriceBox": 150, "defaultPriceCarton": 900}, {"id": "p-86", "brand": "أوريو", "name": "اوريو 10ج", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-87", "brand": "أوريو", "name": "بوريو 10ج", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-88", "brand": "بسكو مصر", "name": "ويفر 5ج بسكو مصر", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-89", "brand": "بسكو مصر", "name": "لوكس بسكو مصر 5ج", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-90", "brand": "بسكو مصر", "name": "لوكس بسكو مصر 10ج", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-91", "brand": "بسكو مصر", "name": "بسكوت نايس", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-92", "brand": "جوردينا", "name": "كاب كيك جوردينا شوكولاتة وكريمة", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-93", "brand": "جوردينا", "name": "بسكوت رونيسكا 7ج", "defaultPriceBox": 70, "defaultPriceCarton": 420}, {"id": "p-94", "brand": "جوردينا", "name": "بسكوت رونيسكا 8ج", "defaultPriceBox": 80, "defaultPriceCarton": 480}, {"id": "p-95", "brand": "جوردينا", "name": "بسكوت رونيسكا 3ج", "defaultPriceBox": 30, "defaultPriceCarton": 180}, {"id": "p-96", "brand": "جوردينا", "name": "كيك رول 10ج", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-97", "brand": "جوردينا", "name": "كيك رول 15ج", "defaultPriceBox": 150, "defaultPriceCarton": 900}, {"id": "p-98", "brand": "جوردينا", "name": "كيك رول 25ج", "defaultPriceBox": 250, "defaultPriceCarton": 1500}, {"id": "p-99", "brand": "سمارة", "name": "سمارة دلع صغير", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-100", "brand": "سمارة", "name": "سمارة دلع كبير", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-101", "brand": "سمارة", "name": "سمارة مسكر", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-102", "brand": "أصناف متنوعة", "name": "أهلاوي 5ج", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-103", "brand": "أصناف متنوعة", "name": "سكوتش منت 5ج", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-104", "brand": "أصناف متنوعة", "name": "سكوتش منت 3ج", "defaultPriceBox": 30, "defaultPriceCarton": 180}, {"id": "p-105", "brand": "أصناف متنوعة", "name": "مناديل فاين", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-106", "brand": "أصناف متنوعة", "name": "ويفر اسناب", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-107", "brand": "أصناف متنوعة", "name": "لبان بيدو", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-108", "brand": "أصناف متنوعة", "name": "نعناع صوابع 1ج", "defaultPriceBox": 35, "defaultPriceCarton": 210}, {"id": "p-109", "brand": "أصناف متنوعة", "name": "نعناع صوابع 2ج", "defaultPriceBox": 20, "defaultPriceCarton": 120}, {"id": "p-110", "brand": "أصناف متنوعة", "name": "بيهي أطفال 8ج", "defaultPriceBox": 80, "defaultPriceCarton": 480}, {"id": "p-111", "brand": "أصناف متنوعة", "name": "كوكيز بلسن", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-112", "brand": "أصناف متنوعة", "name": "سوداني بشوكولاتة بلدن", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-113", "brand": "أصناف متنوعة", "name": "مصاصة كيس", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-114", "brand": "أصناف متنوعة", "name": "توفي أيفان", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-115", "brand": "أصناف متنوعة", "name": "توفي أيفان ساور", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-116", "brand": "أصناف متنوعة", "name": "إيبون", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-117", "brand": "أصناف متنوعة", "name": "مارشميلو 5ج", "defaultPriceBox": 50, "defaultPriceCarton": 300}, {"id": "p-118", "brand": "أصناف متنوعة", "name": "شاتو", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-119", "brand": "أصناف متنوعة", "name": "بسكوت بمبو", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-120", "brand": "أصناف متنوعة", "name": "كيك درو 10ج زبدة", "defaultPriceBox": 100, "defaultPriceCarton": 600}, {"id": "p-121", "brand": "أصناف متنوعة", "name": "كيك درو 10ج شوكولاتة", "defaultPriceBox": 100, "defaultPriceCarton": 600}],
           clients: [
-            { id: 'c-1', name: 'أولاد رجب - فرع العاشر', phone: '01012345678', area: 'العاشر من رمضان', tier: 'جملة' },
-            { id: 'c-2', name: 'سوبر ماركت البركة', phone: '01123456789', area: 'العبور', tier: 'تجزئة' },
-            { id: 'c-3', name: 'شركة النور للتوزيع', phone: '01234567890', area: 'الشروق', tier: 'جملة' },
-            { id: 'c-4', name: 'ماركت الأمانة', phone: '01098765432', area: 'العاشر - الأردنية', tier: 'نص جملة' },
+            { id: 'c-1', name: 'أولاد رجب - فرع العاشر', phone: '01012345678', area: 'العاشر من رمضان', tier: 'جملة', openingBalance: 0, openingDate: '', openingNote: '' },
+            { id: 'c-2', name: 'سوبر ماركت البركة', phone: '01123456789', area: 'العبور', tier: 'تجزئة', openingBalance: 1500, openingDate: '2026-12-01', openingNote: 'رصيد مرحّل من الكشف القديم' },
+            { id: 'c-3', name: 'شركة النور للتوزيع', phone: '01234567890', area: 'الشروق', tier: 'جملة', openingBalance: 0, openingDate: '', openingNote: '' },
           ],
-          // Per-client sticky custom prices: clientPrices[clientId][productId] = price
           clientPrices: {
-            'c-1': { 'p-ulker-1': 250, 'p-ferry-1': 175, 'p-edita-1': 295 },
-            'c-2': { 'p-ulker-1': 270, 'p-ferry-1': 195 },
-            'c-3': { 'p-ulker-1': 248, 'p-sham-1': 210 },
+            'c-1': { 'p-1__كرتونة': 580, 'p-1__علبة': 98, 'p-36__كرتونة': 570 },
+            'c-2': { 'p-1__علبة': 105, 'p-36__علبة': 102 },
           },
           invoices: [
             {
               id: 'INV-2026-001',
-              date: '2026-12-10',
+              date: '2026-12-20',
               clientId: 'c-1',
               items: [
-                { productId: 'p-ulker-1', name: 'كرتونة بسكوت أولكر سادة شاي (12 علبة)', brand: 'أولكر', unit: 'كرتونة', qty: 20, unitPrice: 250 },
-                { productId: 'p-ferry-1', name: 'كرتونة بسكوت فري سادة كبير', brand: 'فري', unit: 'كرتونة', qty: 20, unitPrice: 175 },
-                { productId: 'p-edita-1', name: 'كرتونة مولتو شوكولاتة (إيديتا)', brand: 'إيديتا', unit: 'كرتونة', qty: 5, unitPrice: 300 },
+                { productId: 'p-1', name: 'هوهوز 10ج أزرق', brand: 'إديتا', unit: 'كرتونة', qty: 10, unitPrice: 580 },
+                { productId: 'p-36', name: 'بسكريم 10ج', brand: 'أولكر', unit: 'كرتونة', qty: 5, unitPrice: 570 },
+                { productId: 'p-56', name: 'شمعدان 10ج أحمر', brand: 'شمعدان', unit: 'علبة', qty: 10, unitPrice: 100 },
               ],
-              subtotal: 10000,
+              subtotal: 9650,
               discount: 0,
-              total: 10000,
+              total: 9650,
               paidAtInvoice: 5000,
               payMethod: 'نقدي',
-              notes: 'توريد أسبوعي - جملة'
-            },
-            {
-              id: 'INV-2026-002',
-              date: '2026-12-14',
-              clientId: 'c-2',
-              items: [
-                { productId: 'p-ulker-1', name: 'كرتونة بسكوت أولكر سادة شاي (12 علبة)', brand: 'أولكر', unit: 'كرتونة', qty: 10, unitPrice: 270 },
-                { productId: 'p-sham-1', name: 'كرتونة ويفر الشمعدان شوكولاتة', brand: 'الشمعدان', unit: 'كرتونة', qty: 10, unitPrice: 220 },
-              ],
-              subtotal: 4900,
-              discount: 0,
-              total: 4900,
-              paidAtInvoice: 2000,
-              payMethod: 'إنستاباي',
-              notes: ''
-            },
-            {
-              id: 'INV-2026-003',
-              date: '2026-12-16',
-              clientId: 'c-3',
-              items: [
-                { productId: 'p-toto-1', name: 'كرتونة توتو كيك شوكولاتة', brand: 'توتو', unit: 'كرتونة', qty: 15, unitPrice: 215 },
-                { productId: 'p-sham-1', name: 'كرتونة ويفر الشمعدان شوكولاتة', brand: 'الشمعدان', unit: 'كرتونة', qty: 15, unitPrice: 210 },
-              ],
-              subtotal: 6375,
-              discount: 75,
-              total: 6300,
-              paidAtInvoice: 4000,
-              payMethod: 'تحويل بنكي',
-              notes: 'تسليم المخزن الرئيسي'
+              notes: 'توريد جملة - كرتونة وعلب'
             }
           ],
           clientPayments: [
-            { id: 'cp-1', clientId: 'c-1', date: '2026-12-15', amount: 2000, method: 'نقدي', note: 'دفعة من الحساب القديم' }
+            { id: 'cp-1', clientId: 'c-1', date: '2026-12-22', amount: 2000, method: 'نقدي', note: 'دفعة من الحساب' }
           ],
-          suppliers: [
-            { id: 's-1', name: 'مورد شركة أولكر (Ülker)', brand: 'أولكر', phone: '01001112233' },
-            { id: 's-2', name: 'مورد شركة فري (Ferry)', brand: 'فري', phone: '01002223344' },
-            { id: 's-3', name: 'مورد شركة توتو (Toto)', brand: 'توتو', phone: '01003334455' },
-            { id: 's-4', name: 'مورد شركة الشمعدان', brand: 'الشمعدان', phone: '01004445566' },
-            { id: 's-5', name: 'مورد شركة إيديتا (Edita)', brand: 'إيديتا', phone: '01005556677' },
-          ],
+          suppliers: [{"id": "s-1", "name": "مورد شركة إديتا (Edita)", "brand": "إديتا", "phone": "", "openingBalance": 0, "openingDate": "", "openingNote": ""}, {"id": "s-2", "name": "مورد شركة أولكر (Ülker)", "brand": "أولكر", "phone": "", "openingBalance": 0, "openingDate": "", "openingNote": ""}, {"id": "s-3", "name": "مورد شركة شمعدان (Shamadan)", "brand": "شمعدان", "phone": "", "openingBalance": 0, "openingDate": "", "openingNote": ""}, {"id": "s-4", "name": "مورد شركة فيري (Fery)", "brand": "فيري", "phone": "", "openingBalance": 0, "openingDate": "", "openingNote": ""}, {"id": "s-5", "name": "مورد شركة تاوتاو (TaTou)", "brand": "تاوتاو", "phone": "", "openingBalance": 0, "openingDate": "", "openingNote": ""}, {"id": "s-6", "name": "مورد شركة لمبادا (Lambada)", "brand": "لمبادا", "phone": "", "openingBalance": 0, "openingDate": "", "openingNote": ""}, {"id": "s-7", "name": "مورد شركة كابري (Capri)", "brand": "كابري", "phone": "", "openingBalance": 0, "openingDate": "", "openingNote": ""}, {"id": "s-8", "name": "مورد شركة أوريو (OREO)", "brand": "أوريو", "phone": "", "openingBalance": 0, "openingDate": "", "openingNote": ""}, {"id": "s-9", "name": "مورد شركة بسكو مصر (Bisco)", "brand": "بسكو مصر", "phone": "", "openingBalance": 0, "openingDate": "", "openingNote": ""}, {"id": "s-10", "name": "مورد شركة جوردينا (Giordina)", "brand": "جوردينا", "phone": "", "openingBalance": 0, "openingDate": "", "openingNote": ""}, {"id": "s-11", "name": "مورد شركة سمارة (Samara)", "brand": "سمارة", "phone": "", "openingBalance": 0, "openingDate": "", "openingNote": ""}, {"id": "s-12", "name": "مورد أصناف متنوعة", "brand": "أصناف متنوعة", "phone": "", "openingBalance": 0, "openingDate": "", "openingNote": ""}],
           supplierTransactions: [
-            { id: 'st-1', supplierId: 's-1', date: '2026-12-08', type: 'purchase', amount: 18000, paidNow: 10000, method: 'تحويل بنكي', note: 'توريد 75 كرتونة أصناف أولكر' },
-            { id: 'st-2', supplierId: 's-2', date: '2026-12-09', type: 'purchase', amount: 9500, paidNow: 9500, method: 'نقدي', note: 'توريد بسكوت فري سادة' },
-            { id: 'st-3', supplierId: 's-5', date: '2026-12-12', type: 'purchase', amount: 14000, paidNow: 7000, method: 'تحويل بنكي', note: 'توريد مولتو وهوهوز وتوينكيز' },
-            { id: 'st-4', supplierId: 's-4', date: '2026-12-13', type: 'purchase', amount: 8200, paidNow: 4200, method: 'نقدي', note: 'توريد ويفر الشمعدان وكاتاكيتو' },
-            { id: 'st-5', supplierId: 's-1', date: '2026-12-16', type: 'payment', amount: 3000, paidNow: 3000, method: 'تحويل بنكي', note: 'دفعة تحت الحساب لمورد أولكر' },
+            { id: 'st-1', supplierId: 's-1', date: '2026-12-18', type: 'purchase', amount: 16000, paidNow: 10000, method: 'تحويل بنكي', note: 'توريد أصناف إديتا (هوهوز ومولتو وتونكز)' },
+            { id: 'st-2', supplierId: 's-2', date: '2026-12-19', type: 'purchase', amount: 12000, paidNow: 7000, method: 'نقدي', note: 'توريد أصناف أولكر (بسكريم وهالي وفنجر)' },
           ],
-          nextInvoiceNum: 4
+          nextInvoiceNum: 2
         };
       }
 
@@ -1343,26 +1274,45 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
         });
       }
 
-      function getEffectivePrice(clientId, productId) {
-        const prod = state.products.find(p => p.id === productId);
-        if (!prod) return { price: 0, isCustom: false };
-        if (clientId && state.clientPrices[clientId] && state.clientPrices[clientId][productId] !== undefined) {
-          return { price: Number(state.clientPrices[clientId][productId]), isCustom: true };
+      function getProductDefaultPrice(prod, unit = 'كرتونة') {
+        if (!prod) return 0;
+        if (unit === 'علبة') {
+          return Number(prod.defaultPriceBox ?? prod.defaultPrice ?? 0);
         }
-        return { price: Number(prod.defaultPrice), isCustom: false };
+        return Number(prod.defaultPriceCarton ?? prod.defaultPrice ?? 0);
       }
 
-      function setClientCustomPrice(clientId, productId, price, silent = false) {
+      function makePriceKey(productId, unit = 'كرتونة') {
+        return `${productId}__${unit}`;
+      }
+
+      function getEffectivePrice(clientId, productId, unit = 'كرتونة') {
+        const prod = state.products.find(p => p.id === productId);
+        if (!prod) return { price: 0, isCustom: false };
+        const key = makePriceKey(productId, unit);
+        if (clientId && state.clientPrices[clientId]) {
+          if (state.clientPrices[clientId][key] !== undefined) {
+            return { price: Number(state.clientPrices[clientId][key]), isCustom: true };
+          }
+          if (unit === 'كرتونة' && state.clientPrices[clientId][productId] !== undefined) {
+            return { price: Number(state.clientPrices[clientId][productId]), isCustom: true };
+          }
+        }
+        return { price: getProductDefaultPrice(prod, unit), isCustom: false };
+      }
+
+      function setClientCustomPrice(clientId, productId, unit, price, silent = false) {
         if (!clientId || !productId) return;
         const num = Number(price);
         if (isNaN(num) || num < 0) return;
         if (!state.clientPrices[clientId]) state.clientPrices[clientId] = {};
-        const prev = state.clientPrices[clientId][productId];
-        state.clientPrices[clientId][productId] = num;
+        const key = makePriceKey(productId, unit || 'كرتونة');
+        const prev = state.clientPrices[clientId][key];
+        state.clientPrices[clientId][key] = num;
         saveState();
         if (!silent && prev !== num) {
           const client = state.clients.find(c => c.id === clientId);
-          showToast(`تم تثبيت السعر (${fmtMoney(num)}) تلقائياً للعميل: ${client ? client.name : ''}`, 'info');
+          showToast(`تم تثبيت سعر الـ${unit || 'كرتونة'} (${fmtMoney(num)}) للعميل: ${client ? client.name : ''}`, 'info');
         }
       }
 
@@ -1551,13 +1501,17 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
 
       function populateInvoiceProductSelect() {
         const prodSel = document.getElementById('invProductSelect');
+        const searchInp = document.getElementById('invProductSearchInput');
+        const q = searchInp ? searchInp.value.trim().toLowerCase() : '';
         const prevProd = prodSel.value;
-        const filtered = invBrandFilter === 'الكل'
-          ? state.products
-          : state.products.filter(p => p.brand === invBrandFilter);
-        prodSel.innerHTML = filtered.map(p =>
+        const filtered = state.products.filter(p => {
+          if (invBrandFilter !== 'الكل' && p.brand !== invBrandFilter) return false;
+          if (q && !(`${p.name} ${p.brand}`.toLowerCase().includes(q))) return false;
+          return true;
+        });
+        prodSel.innerHTML = filtered.length ? filtered.map(p =>
           `<option value="${p.id}">[${esc(p.brand)}] ${esc(p.name)}</option>`
-        ).join('');
+        ).join('') : `<option value="">لا توجد أصناف مطابقة</option>`;
         if (prevProd && filtered.some(p => p.id === prevProd)) {
           prodSel.value = prevProd;
         }
@@ -1567,15 +1521,16 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
       function syncPickerUnitPrice() {
         const clientId = document.getElementById('invClientSelect').value;
         const productId = document.getElementById('invProductSelect').value;
-        const { price, isCustom } = getEffectivePrice(clientId, productId);
+        const unit = document.getElementById('invUnitSelect').value || 'كرتونة';
+        const { price, isCustom } = getEffectivePrice(clientId, productId, unit);
         document.getElementById('invUnitPriceInput').value = price;
         const badge = document.getElementById('invPriceBadge');
         if (isCustom) {
-          badge.textContent = 'سعر مثبت للعميل ★';
-          badge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold';
+          badge.textContent = 'مثبت ★';
+          badge.className = 'text-[9px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold';
         } else {
-          badge.textContent = 'سعر افتراضي';
-          badge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-bold';
+          badge.textContent = 'افتراضي';
+          badge.className = 'text-[9px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-bold';
         }
       }
 
@@ -1601,26 +1556,32 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
         const body = document.getElementById('invItemsBody');
         document.getElementById('invItemsCountBadge').textContent = `${draftItems.length} أصناف`;
         if (!draftItems.length) {
-          body.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400 text-sm">لم تتم إضافة أصناف بعد — اختر المنتج واضغط "إضافة"</td></tr>`;
+          body.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-slate-400 text-sm">لم تتم إضافة أصناف بعد — اختر الصنف والوحدة (علبة أو كرتونة) واضغط "إضافة"</td></tr>`;
           updateInvoiceTotals();
           return;
         }
         body.innerHTML = draftItems.map((item, idx) => `
           <tr class="hover:bg-slate-50">
-            <td class="px-4 py-3 font-bold text-slate-400">${idx + 1}</td>
-            <td class="px-4 py-3">
-              <div class="font-bold text-slate-800">${esc(item.name)}</div>
+            <td class="px-3 py-3 font-bold text-slate-400">${idx + 1}</td>
+            <td class="px-3 py-3">
+              <div class="font-bold text-slate-800 text-xs sm:text-sm">${esc(item.name)}</div>
               <span class="inline-block mt-0.5 text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">${esc(item.brand)}</span>
-              ${item.isCustom ? '<span class="inline-block mr-1 mt-0.5 text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">سعر مثبت للعميل</span>' : ''}
+              ${item.isCustom ? '<span class="inline-block mr-1 mt-0.5 text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">سعر مثبت</span>' : ''}
             </td>
-            <td class="px-4 py-3 text-center">
-              <input type="number" min="1" step="1" value="${item.qty}" data-draft-qty="${idx}" class="w-20 rounded-lg border border-slate-300 px-2 py-1 text-center font-bold text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            <td class="px-3 py-3 text-center">
+              <select data-draft-unit="${idx}" class="rounded-lg border border-sky-300 bg-sky-50/50 px-2 py-1 text-xs font-extrabold text-sky-900 focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                <option value="كرتونة" ${item.unit === 'كرتونة' ? 'selected' : ''}>كرتونة</option>
+                <option value="علبة" ${item.unit === 'علبة' ? 'selected' : ''}>علبة</option>
+              </select>
             </td>
-            <td class="px-4 py-3 text-center">
-              <input type="number" min="0" step="0.5" value="${item.unitPrice}" data-draft-price="${idx}" class="w-24 rounded-lg border border-emerald-400 bg-emerald-50/40 px-2 py-1 text-center font-extrabold text-emerald-900 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            <td class="px-3 py-3 text-center">
+              <input type="number" min="1" step="1" value="${item.qty}" data-draft-qty="${idx}" class="w-16 rounded-lg border border-slate-300 px-1.5 py-1 text-center font-bold text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
             </td>
-            <td class="px-4 py-3 font-extrabold text-slate-900">${fmtMoney(item.qty * item.unitPrice)}</td>
-            <td class="px-4 py-3 text-center">
+            <td class="px-3 py-3 text-center">
+              <input type="number" min="0" step="0.5" value="${item.unitPrice}" data-draft-price="${idx}" class="w-20 rounded-lg border border-emerald-400 bg-emerald-50/40 px-1.5 py-1 text-center font-extrabold text-emerald-900 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            </td>
+            <td class="px-3 py-3 font-extrabold text-slate-900 whitespace-nowrap">${fmtMoney(item.qty * item.unitPrice)}</td>
+            <td class="px-3 py-3 text-center">
               <button type="button" data-draft-del="${idx}" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 transition" title="حذف">
                 <i data-lucide="trash-2" class="w-4 h-4"></i>
               </button>
@@ -1668,8 +1629,9 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
         // Ensure all item prices are saved as sticky prices for this client if edited or custom
         draftItems.forEach(item => {
           const prod = state.products.find(p => p.id === item.productId);
-          if (prod && (item.isCustom || Number(item.unitPrice) !== Number(prod.defaultPrice))) {
-            setClientCustomPrice(clientId, item.productId, item.unitPrice, true);
+          const defP = getProductDefaultPrice(prod, item.unit);
+          if (prod && (item.isCustom || Number(item.unitPrice) !== defP)) {
+            setClientCustomPrice(clientId, item.productId, item.unit, item.unitPrice, true);
           }
         });
 
@@ -1896,17 +1858,17 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
         body.innerHTML = filtered.length ? filtered.map(p => {
           let customCount = 0;
           Object.values(state.clientPrices).forEach(map => {
-            if (map && map[p.id] !== undefined) customCount++;
+            if (map && (map[p.id] !== undefined || map[p.id + '__علبة'] !== undefined || map[p.id + '__كرتونة'] !== undefined)) customCount++;
           });
           return `
             <tr class="hover:bg-slate-50">
               <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-bold">${esc(p.brand)}</span></td>
               <td class="px-4 py-3 font-bold text-slate-800">${esc(p.name)}</td>
-              <td class="px-4 py-3 text-slate-600">${esc(p.unit)}</td>
-              <td class="px-4 py-3 font-extrabold text-slate-900">${fmtMoney(p.defaultPrice)}</td>
-              <td class="px-4 py-3 text-xs font-bold text-sky-700">${customCount > 0 ? `مثبت لـ ${customCount} عميل` : '—'}</td>
+              <td class="px-4 py-3 font-extrabold text-sky-800">${fmtMoney(getProductDefaultPrice(p, 'علبة'))}</td>
+              <td class="px-4 py-3 font-extrabold text-slate-900">${fmtMoney(getProductDefaultPrice(p, 'كرتونة'))}</td>
+              <td class="px-4 py-3 text-xs font-bold text-emerald-700">${customCount > 0 ? `مثبت لـ ${customCount} عميل` : '—'}</td>
               <td class="px-4 py-3 text-center">
-                <button type="button" data-edit-prod="${p.id}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">تعديل السعر</button>
+                <button type="button" data-edit-prod="${p.id}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">تعديل الأسعار</button>
               </td>
             </tr>`;
         }).join('') : `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">لا توجد منتجات مطابقة</td></tr>`;
@@ -2018,7 +1980,7 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
                 <img src="data:image/png;base64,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" alt="شركة صفوت" class="h-14 w-auto max-w-full object-contain" />
                 <div>
                   <h2 class="text-lg font-extrabold text-emerald-800">شركة صفوت لتجارة المواد الغذائية</h2>
-                  <p class="text-[11px] text-slate-600 mt-0.5">أولكر • فري • توتو • الشمعدان • إيديتا</p>
+                  <p class="text-[11px] text-slate-600 mt-0.5">إديتا • أولكر • شمعدان • فيري • تاوتاو • كابري • أوريو • بسكو مصر • جوردينا</p>
                   <p class="text-xs font-extrabold text-slate-800 mt-0.5">هاتف: <span dir="ltr">01223383230</span></p>
                 </div>
               </div>
@@ -2045,12 +2007,13 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
             <table class="w-full text-xs text-right border-collapse mb-4">
               <thead>
                 <tr class="bg-slate-900 text-white">
-                  <th class="p-2.5 border border-slate-700">#</th>
-                  <th class="p-2.5 border border-slate-700">البراند</th>
-                  <th class="p-2.5 border border-slate-700">الصنف</th>
-                  <th class="p-2.5 border border-slate-700 text-center">الكمية</th>
-                  <th class="p-2.5 border border-slate-700 text-center">سعر الوحدة</th>
-                  <th class="p-2.5 border border-slate-700">الإجمالي</th>
+                  <th class="p-2 border border-slate-700">#</th>
+                  <th class="p-2 border border-slate-700">الشركة</th>
+                  <th class="p-2 border border-slate-700">الصنف</th>
+                  <th class="p-2 border border-slate-700 text-center">الوحدة</th>
+                  <th class="p-2 border border-slate-700 text-center">الكمية</th>
+                  <th class="p-2 border border-slate-700 text-center">سعر الوحدة</th>
+                  <th class="p-2 border border-slate-700">الإجمالي</th>
                 </tr>
               </thead>
               <tbody>
@@ -2059,6 +2022,7 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
                     <td class="p-2 border border-slate-200 font-bold">${i + 1}</td>
                     <td class="p-2 border border-slate-200 font-bold text-emerald-800">${esc(it.brand)}</td>
                     <td class="p-2 border border-slate-200 font-semibold">${esc(it.name)}</td>
+                    <td class="p-2 border border-slate-200 text-center font-bold text-sky-800">${esc(it.unit || 'كرتونة')}</td>
                     <td class="p-2 border border-slate-200 text-center font-bold">${it.qty}</td>
                     <td class="p-2 border border-slate-200 text-center font-bold">${fmtMoney(it.unitPrice)}</td>
                     <td class="p-2 border border-slate-200 font-extrabold">${fmtMoney(it.qty * it.unitPrice)}</td>
@@ -2244,18 +2208,25 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
               أي سعر تثبته هنا للعميل <strong>${esc(client.name)}</strong> هينزل تلقائياً في الفاتورة أول ما تختار المنتج.
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end bg-slate-50 p-3 rounded-xl border border-slate-200">
-              <div class="sm:col-span-6">
-                <label class="block text-xs font-bold text-slate-600 mb-1">اختر المنتج</label>
-                <select id="cpProdSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-white">
-                  ${state.products.map(p => `<option value="${p.id}">[${esc(p.brand)}] ${esc(p.name)} (افتراضي: ${p.defaultPrice})</option>`).join('')}
+              <div class="sm:col-span-5">
+                <label class="block text-xs font-bold text-slate-600 mb-1">اختر الصنف</label>
+                <select id="cpProdSelect" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white">
+                  ${state.products.map(p => `<option value="${p.id}">[${esc(p.brand)}] ${esc(p.name)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-600 mb-1">الوحدة</label>
+                <select id="cpUnitSelect" class="w-full rounded-xl border border-sky-300 bg-sky-50/60 px-2 py-2 text-xs font-extrabold text-sky-900">
+                  <option value="كرتونة">كرتونة</option>
+                  <option value="علبة">علبة</option>
                 </select>
               </div>
               <div class="sm:col-span-3">
                 <label class="block text-xs font-bold text-slate-600 mb-1">السعر الخاص (ج.م)</label>
                 <input id="cpPriceInput" type="number" min="0" step="0.5" placeholder="مثلاً 250" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-extrabold text-center" />
               </div>
-              <div class="sm:col-span-3">
-                <button id="cpAddBtn" type="button" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">تثبيت السعر</button>
+              <div class="sm:col-span-2">
+                <button id="cpAddBtn" type="button" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">تثبيت</button>
               </div>
             </div>
 
@@ -2263,28 +2234,33 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
               <table class="w-full text-xs text-right">
                 <thead class="bg-slate-50 text-slate-600">
                   <tr>
-                    <th class="p-2.5 font-bold">البراند</th>
-                    <th class="p-2.5 font-bold">المنتج</th>
-                    <th class="p-2.5 font-bold text-center">السعر الافتراضي</th>
-                    <th class="p-2.5 font-bold text-center">السعر المثبت للعميل</th>
+                    <th class="p-2.5 font-bold">الشركة</th>
+                    <th class="p-2.5 font-bold">الصنف</th>
+                    <th class="p-2.5 font-bold text-center">الوحدة</th>
+                    <th class="p-2.5 font-bold text-center">الافتراضي</th>
+                    <th class="p-2.5 font-bold text-center">السعر المثبت</th>
                     <th class="p-2.5 font-bold text-center">إزالة</th>
                   </tr>
                 </thead>
                 <tbody id="cpListBody" class="divide-y divide-slate-100">
-                  ${Object.keys(map).length ? Object.keys(map).map(pid => {
+                  ${Object.keys(map).length ? Object.keys(map).map(rawKey => {
+                    const parts = rawKey.split('__');
+                    const pid = parts[0];
+                    const u = parts[1] || 'كرتونة';
                     const p = state.products.find(x => x.id === pid);
                     if (!p) return '';
                     return `
                       <tr>
                         <td class="p-2.5 font-bold text-emerald-700">${esc(p.brand)}</td>
                         <td class="p-2.5 font-semibold">${esc(p.name)}</td>
-                        <td class="p-2.5 text-center text-slate-500">${fmtMoney(p.defaultPrice)}</td>
-                        <td class="p-2.5 text-center font-extrabold text-sky-700">${fmtMoney(map[pid])}</td>
+                        <td class="p-2.5 text-center font-bold text-sky-800">${esc(u)}</td>
+                        <td class="p-2.5 text-center text-slate-500">${fmtMoney(getProductDefaultPrice(p, u))}</td>
+                        <td class="p-2.5 text-center font-extrabold text-sky-700">${fmtMoney(map[rawKey])}</td>
                         <td class="p-2.5 text-center">
-                          <button type="button" data-del-cp="${pid}" class="text-rose-600 hover:underline font-bold">حذف</button>
+                          <button type="button" data-del-cp="${esc(rawKey)}" class="text-rose-600 hover:underline font-bold">حذف</button>
                         </td>
                       </tr>`;
-                  }).join('') : `<tr><td colspan="5" class="p-5 text-center text-slate-400">لا توجد أسعار خاصة مثبتة لهذا العميل بعد</td></tr>`}
+                  }).join('') : `<tr><td colspan="6" class="p-5 text-center text-slate-400">لا توجد أسعار خاصة مثبتة لهذا العميل بعد</td></tr>`}
                 </tbody>
               </table>
             </div>
@@ -2297,12 +2273,13 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
         document.getElementById('cpDoneBtn').addEventListener('click', closeModal);
         document.getElementById('cpAddBtn').addEventListener('click', () => {
           const pid = document.getElementById('cpProdSelect').value;
+          const unit = document.getElementById('cpUnitSelect').value || 'كرتونة';
           const val = Number(document.getElementById('cpPriceInput').value);
           if (!pid || isNaN(val) || val <= 0) {
             showToast('أدخل سعراً صحيحاً', 'error');
             return;
           }
-          setClientCustomPrice(clientId, pid, val, false);
+          setClientCustomPrice(clientId, pid, unit, val, false);
           renderAll();
           openClientPricesModal(clientId);
         });
@@ -2732,21 +2709,19 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-bold text-slate-600 mb-1">الوحدة</label>
-                <select id="prodUnitSel" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold bg-white">
-                  ${['كرتونة', 'علبة', 'باكو', 'شيكارة'].map(u => `<option value="${u}" ${prod && prod.unit === u ? 'selected' : ''}>${u}</option>`).join('')}
-                </select>
+                <label class="block text-xs font-bold text-slate-600 mb-1">سعر العلبة الافتراضي (ج.م) *</label>
+                <input id="prodPriceBoxInput" type="number" min="1" step="0.5" value="${prod ? getProductDefaultPrice(prod, 'علبة') : ''}" placeholder="مثلاً 100" class="w-full rounded-xl border border-sky-300 bg-sky-50/40 px-3 py-2.5 text-sm font-extrabold text-sky-900" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-600 mb-1">السعر الافتراضي (ج.م) *</label>
-                <input id="prodPriceInput" type="number" min="1" step="0.5" value="${prod ? prod.defaultPrice : ''}" placeholder="250" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-extrabold" />
+                <label class="block text-xs font-bold text-slate-600 mb-1">سعر الكرتونة الافتراضي (ج.م) *</label>
+                <input id="prodPriceCartonInput" type="number" min="1" step="0.5" value="${prod ? getProductDefaultPrice(prod, 'كرتونة') : ''}" placeholder="مثلاً 600" class="w-full rounded-xl border border-emerald-300 bg-emerald-50/40 px-3 py-2.5 text-sm font-extrabold text-emerald-900" />
               </div>
             </div>
           </div>`;
 
-        openModal(prod ? 'تعديل بيانات المنتج' : 'إضافة منتج جديد للموسوعة', bodyHtml, `
+        openModal(prod ? 'تعديل أسعار وبيانات الصنف' : 'إضافة صنف جديد للموسوعة', bodyHtml, `
           <button type="button" id="cancelProdBtn" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold">إلغاء</button>
-          <button type="button" id="saveProdBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">حفظ المنتج</button>
+          <button type="button" id="saveProdBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">حفظ الصنف</button>
         `, 'max-w-lg');
 
         const brandSel = document.getElementById('prodBrandSel');
@@ -2759,23 +2734,23 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
           let brand = brandSel.value;
           if (brand === '__new__') {
             brand = newBrandInp.value.trim();
-            if (!brand) { showToast('اكتب اسم البراند الجديد', 'error'); return; }
+            if (!brand) { showToast('اكتب اسم الشركة الجديد', 'error'); return; }
             if (!state.brands.includes(brand)) state.brands.push(brand);
           }
           const name = document.getElementById('prodNameInput').value.trim();
-          const unit = document.getElementById('prodUnitSel').value;
-          const defaultPrice = Number(document.getElementById('prodPriceInput').value);
-          if (!name || isNaN(defaultPrice) || defaultPrice <= 0) {
-            showToast('أدخل اسم المنتج وسعر صحيح', 'error');
+          const defaultPriceBox = Number(document.getElementById('prodPriceBoxInput').value);
+          const defaultPriceCarton = Number(document.getElementById('prodPriceCartonInput').value);
+          if (!name || isNaN(defaultPriceBox) || defaultPriceBox <= 0 || isNaN(defaultPriceCarton) || defaultPriceCarton <= 0) {
+            showToast('أدخل اسم الصنف وسعر العلبة والكرتونة بشكل صحيح', 'error');
             return;
           }
           if (prod) {
             prod.brand = brand;
             prod.name = name;
-            prod.unit = unit;
-            prod.defaultPrice = defaultPrice;
+            prod.defaultPriceBox = defaultPriceBox;
+            prod.defaultPriceCarton = defaultPriceCarton;
           } else {
-            state.products.push({ id: uid('p'), brand, name, unit, defaultPrice });
+            state.products.push({ id: uid('p'), brand, name, defaultPriceBox, defaultPriceCarton });
           }
           saveState();
           closeModal();
@@ -2827,10 +2802,9 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
       document.getElementById('invClientSelect').addEventListener('change', () => {
         updateSelectedClientBanner();
         syncPickerUnitPrice();
-        // Update prices in current draft items if client changed
         const cid = document.getElementById('invClientSelect').value;
         draftItems.forEach(item => {
-          const eff = getEffectivePrice(cid, item.productId);
+          const eff = getEffectivePrice(cid, item.productId, item.unit);
           item.unitPrice = eff.price;
           item.isCustom = eff.isCustom;
         });
@@ -2852,30 +2826,33 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
         renderNewInvoiceView();
       });
 
+      document.getElementById('invProductSearchInput').addEventListener('input', populateInvoiceProductSelect);
       document.getElementById('invProductSelect').addEventListener('change', syncPickerUnitPrice);
+      document.getElementById('invUnitSelect').addEventListener('change', syncPickerUnitPrice);
 
       document.getElementById('invAddItemBtn').addEventListener('click', () => {
         const clientId = document.getElementById('invClientSelect').value;
         const productId = document.getElementById('invProductSelect').value;
+        const unit = document.getElementById('invUnitSelect').value || 'كرتونة';
         const qty = Math.max(1, Number(document.getElementById('invQtyInput').value) || 1);
         const unitPrice = Math.max(0, Number(document.getElementById('invUnitPriceInput').value) || 0);
         const prod = state.products.find(p => p.id === productId);
         if (!prod) return;
 
-        // If user edited price away from default, immediately save sticky price for this client!
         let isCustom = false;
+        const defP = getProductDefaultPrice(prod, unit);
         if (clientId) {
-          const prevEff = getEffectivePrice(clientId, productId);
-          if (unitPrice !== prod.defaultPrice || prevEff.isCustom) {
+          const prevEff = getEffectivePrice(clientId, productId, unit);
+          if (unitPrice !== defP || prevEff.isCustom) {
             isCustom = true;
             if (unitPrice !== prevEff.price) {
-              setClientCustomPrice(clientId, productId, unitPrice, false);
+              setClientCustomPrice(clientId, productId, unit, unitPrice, false);
               updateSelectedClientBanner();
             }
           }
         }
 
-        const existing = draftItems.find(i => i.productId === productId);
+        const existing = draftItems.find(i => i.productId === productId && i.unit === unit);
         if (existing) {
           existing.qty += qty;
           existing.unitPrice = unitPrice;
@@ -2885,7 +2862,7 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
             productId: prod.id,
             name: prod.name,
             brand: prod.brand,
-            unit: prod.unit,
+            unit,
             qty,
             unitPrice,
             isCustom
@@ -2896,15 +2873,14 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
         syncPickerUnitPrice();
       });
 
-      // Inline edit qty / price / delete inside draft table
+      // Inline edit unit / qty / price / delete inside draft table
       document.getElementById('invItemsBody').addEventListener('input', e => {
         if (e.target.dataset.draftQty !== undefined) {
           const idx = Number(e.target.dataset.draftQty);
           draftItems[idx].qty = Math.max(1, Number(e.target.value) || 1);
           updateInvoiceTotals();
-          // Update row total cell directly
           const row = e.target.closest('tr');
-          if (row) row.children[4].textContent = fmtMoney(draftItems[idx].qty * draftItems[idx].unitPrice);
+          if (row) row.children[5].textContent = fmtMoney(draftItems[idx].qty * draftItems[idx].unitPrice);
         }
         if (e.target.dataset.draftPrice !== undefined) {
           const idx = Number(e.target.dataset.draftPrice);
@@ -2913,16 +2889,28 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
           draftItems[idx].isCustom = true;
           updateInvoiceTotals();
           const row = e.target.closest('tr');
-          if (row) row.children[4].textContent = fmtMoney(draftItems[idx].qty * draftItems[idx].unitPrice);
+          if (row) row.children[5].textContent = fmtMoney(draftItems[idx].qty * draftItems[idx].unitPrice);
         }
       });
 
       document.getElementById('invItemsBody').addEventListener('change', e => {
+        if (e.target.dataset.draftUnit !== undefined) {
+          const idx = Number(e.target.dataset.draftUnit);
+          const newUnit = e.target.value;
+          const clientId = document.getElementById('invClientSelect').value;
+          if (draftItems[idx]) {
+            draftItems[idx].unit = newUnit;
+            const eff = getEffectivePrice(clientId, draftItems[idx].productId, newUnit);
+            draftItems[idx].unitPrice = eff.price;
+            draftItems[idx].isCustom = eff.isCustom;
+            renderDraftItemsTable();
+          }
+        }
         if (e.target.dataset.draftPrice !== undefined) {
           const idx = Number(e.target.dataset.draftPrice);
           const clientId = document.getElementById('invClientSelect').value;
           if (clientId && draftItems[idx]) {
-            setClientCustomPrice(clientId, draftItems[idx].productId, draftItems[idx].unitPrice, false);
+            setClientCustomPrice(clientId, draftItems[idx].productId, draftItems[idx].unit, draftItems[idx].unitPrice, false);
             updateSelectedClientBanner();
             syncPickerUnitPrice();
           }
