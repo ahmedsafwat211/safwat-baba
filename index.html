@@ -11,6 +11,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -68,6 +69,52 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row">
+  <!-- Login (company account) -->
+  <div id="loginOverlay" class="fixed inset-0 z-[100] bg-slate-900 flex items-center justify-center p-4 overflow-y-auto">
+    <form id="loginForm" class="w-full max-w-sm bg-white rounded-2xl p-6 space-y-4 shadow-xl" autocomplete="on">
+      <div class="text-center space-y-1">
+        <h1 class="text-xl font-extrabold text-slate-900">شركة صفوت لتجارة المواد الغذائية</h1>
+        <p class="text-xs text-slate-500 font-semibold">سجّل الدخول بحساب الشركة</p>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">الإيميل</label>
+        <input id="loginEmail" type="email" dir="ltr" autocomplete="username" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-left" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">الباسورد</label>
+        <input id="loginPassword" type="password" dir="ltr" autocomplete="current-password" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-left" />
+      </div>
+      <p id="loginError" class="hidden text-xs text-rose-600 font-bold"></p>
+      <button id="loginBtn" type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold">دخول</button>
+      <button id="showSetupBtn" type="button" class="w-full text-xs font-bold text-slate-500 hover:text-slate-800">أول مرة؟ إنشاء حساب الشركة</button>
+    </form>
+    <form id="setupForm" class="hidden w-full max-w-sm bg-white rounded-2xl p-6 space-y-4 shadow-xl" autocomplete="on">
+      <div class="text-center space-y-1">
+        <h1 class="text-lg font-extrabold text-slate-900">إنشاء حساب الشركة (مرة واحدة)</h1>
+        <p class="text-xs text-slate-500 font-semibold">الباسورد اللي هتكتبه محدش هيشوفه غيرك، وده اللي الموظفين هيدخلوا بيه.</p>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">كود التفعيل</label>
+        <input id="setupCode" type="text" inputmode="numeric" dir="ltr" autocomplete="one-time-code" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-left" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">إيميل الشركة</label>
+        <input id="setupEmail" type="email" dir="ltr" autocomplete="username" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-left" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">الباسورد (8 حروف أو أرقام على الأقل)</label>
+        <input id="setupPassword" type="password" dir="ltr" autocomplete="new-password" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-left" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">اكتب الباسورد تاني</label>
+        <input id="setupPassword2" type="password" dir="ltr" autocomplete="new-password" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-left" />
+      </div>
+      <p id="setupError" class="hidden text-xs text-rose-600 font-bold"></p>
+      <button id="setupBtn" type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-extrabold">إنشاء الحساب والدخول</button>
+      <button id="backToLoginBtn" type="button" class="w-full text-xs font-bold text-slate-500 hover:text-slate-800">رجوع لتسجيل الدخول</button>
+    </form>
+  </div>
+
 
   <!-- Mobile Topbar -->
   <header class="lg:hidden sticky top-0 z-30 bg-slate-900 text-white px-4 py-3 flex items-center justify-between shadow-md">
@@ -138,9 +185,13 @@
         <i data-lucide="boxes" class="w-5 h-5"></i>
         <span>موسوعة البراندات والمنتجات</span>
       </button>
+      <button type="button" data-view="stock" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition">
+        <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+        <span>الجرد والمخزون</span>
+      </button>
       <button type="button" data-view="admin" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition">
         <i data-lucide="cloud-cog" class="w-5 h-5"></i>
-        <span>الإدارة والربط السحابي</span>
+        <span>الحساب والمزامنة</span>
       </button>
     </nav>
 
@@ -163,11 +214,11 @@
         </label>
         <input id="importJsonInput" type="file" accept=".json" class="hidden" />
       </div>
-      <button id="startFreshBtn" type="button" class="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-900/50 hover:bg-emerald-800/70 text-xs font-bold text-emerald-300 transition">
+      <button id="startFreshBtn" type="button" class="hidden w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-900/50 hover:bg-emerald-800/70 text-xs font-bold text-emerald-300 transition">
         <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
         <span>بدء حساباتي (تصفير التجريبي)</span>
       </button>
-      <button id="resetDemoBtn" type="button" class="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800/60 hover:bg-rose-900/40 text-xs font-semibold text-slate-400 hover:text-rose-300 transition">
+      <button id="resetDemoBtn" type="button" class="hidden w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800/60 hover:bg-rose-900/40 text-xs font-semibold text-slate-400 hover:text-rose-300 transition">
         <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
         <span>إعادة البيانات التجريبية</span>
       </button>
@@ -652,145 +703,74 @@
     </section>
 
     <!-- ==================== VIEW: ADMIN & CLOUD SYNC ==================== -->
+    <!-- ==================== VIEW: STOCK COUNT ==================== -->
+    <section id="view-stock" class="view-section hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">الجرد والمخزون</h2>
+          <p class="text-sm text-slate-500 mt-0.5">اكتب عدد الكراتين والعلب وسعر كل صنف، وكل رقم بيتحفظ لوحده أول ما تخرج من الخانة. فاتورة البيع بتنقص من المخزون تلقائياً.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm"><div class="text-xs font-bold text-slate-500">أصناف اتجردت</div><div id="stockSumCounted" class="text-xl font-extrabold text-slate-900 mt-1">0</div></div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm"><div class="text-xs font-bold text-slate-500">إجمالي الكراتين</div><div id="stockSumCartons" class="text-xl font-extrabold text-slate-900 mt-1">0</div></div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm"><div class="text-xs font-bold text-slate-500">إجمالي العلب</div><div id="stockSumBoxes" class="text-xl font-extrabold text-slate-900 mt-1">0</div></div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm"><div class="text-xs font-bold text-slate-500">قيمة المخزون (بسعر البيع)</div><div id="stockSumValue" class="text-xl font-extrabold text-emerald-700 mt-1">0</div></div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row gap-3 sm:items-center">
+          <input id="stockSearchInput" type="search" placeholder="ابحث باسم الصنف أو الشركة..." class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold" />
+          <label class="flex items-center gap-2 text-xs font-bold text-slate-600"><input id="stockOnlyUncounted" type="checkbox" class="w-4 h-4" /> اللي لسه ما اتجردش بس</label>
+        </div>
+        <div id="stockBrandTabs" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-x-auto">
+        <table class="w-full text-right">
+          <thead class="bg-slate-50 text-xs text-slate-500 font-bold">
+            <tr>
+              <th class="px-3 py-3">الشركة</th>
+              <th class="px-3 py-3">الصنف</th>
+              <th class="px-2 py-3 text-center">كراتين</th>
+              <th class="px-2 py-3 text-center">علب</th>
+              <th class="px-2 py-3 text-center">سعر الكرتونة</th>
+              <th class="px-2 py-3 text-center">سعر العلبة</th>
+              <th class="px-2 py-3 text-center">وارد</th>
+            </tr>
+          </thead>
+          <tbody id="stockTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
     <section id="view-admin" class="view-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-2xl font-extrabold text-slate-900">الإدارة والربط السحابي (GitHub &amp; Supabase)</h2>
-          <p class="text-sm text-slate-500 mt-0.5">أضف روابط Supabase و GitHub للتفعيل المباشر والمزامنة الفورية بين الموبايل والكمبيوتر</p>
+          <h2 class="text-2xl font-extrabold text-slate-900">الحساب والمزامنة</h2>
+          <p class="text-sm text-slate-500 mt-0.5">البيانات محفوظة على السحابة ومقفولة على حساب الشركة بس، وبتتزامن لوحدها بين الموبايل والكمبيوتر.</p>
         </div>
         <div id="adminConnectionPill" class="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-extrabold flex items-center gap-2 self-start sm:self-auto">
           <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-          <span>الحفظ المحلي فقط (غير متصل بـ Supabase)</span>
+          <span>غير مسجل دخول</span>
         </div>
       </div>
-
-      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
-        <!-- Supabase Direct Connection Card -->
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
-                <i data-lucide="database" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <h3 class="font-extrabold text-slate-900 text-base">ربط قاعدة بيانات Supabase</h3>
-                <p class="text-[11px] text-slate-500">مزامنة تلقائية لحظية لكل الفواتير والعملاء والموردين</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="space-y-3">
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">رابط مشروع Supabase (Project URL) *</label>
-              <input id="adminSbUrl" type="url" dir="ltr" placeholder="https://xxxxxxxxxxxx.supabase.co" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-left focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">مفتاح الربط العام (Anon Public Key) *</label>
-              <input id="adminSbKey" type="password" dir="ltr" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-left focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-bold text-slate-600 mb-1">اسم الجدول (Table Name)</label>
-                <input id="adminSbTable" type="text" dir="ltr" value="erp_store" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-left bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-600 mb-1">معرّف السجل (Record ID)</label>
-                <input id="adminSbRecordId" type="text" dir="ltr" value="safwat_food_main" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-left bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-              </div>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap gap-2 pt-2">
-            <button id="adminSaveActivateSbBtn" type="button" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
-              <i data-lucide="plug-zap" class="w-4 h-4"></i>
-              <span>حفظ وتفعيل الربط المباشر</span>
-            </button>
-            <button id="adminPushSbBtn" type="button" class="py-2.5 px-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 transition">
-              <i data-lucide="cloud-upload" class="w-4 h-4"></i>
-              <span>رفع للسحابة</span>
-            </button>
-            <button id="adminPullSbBtn" type="button" class="py-2.5 px-3.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-bold flex items-center gap-1.5 transition">
-              <i data-lucide="cloud-download" class="w-4 h-4"></i>
-              <span>سحب من السحابة</span>
-            </button>
-            <button id="adminDisconnectSbBtn" type="button" class="py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
-              فصل
-            </button>
-          </div>
-
-          <div id="adminSyncLog" class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-600 font-semibold">
-            آخر مزامنة: لم تتم المزامنة السحابية بعد.
-          </div>
-        </div>
-
-        <!-- GitHub Pages & Mobile Access Card -->
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center">
-                <i data-lucide="globe" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <h3 class="font-extrabold text-slate-900 text-base">روابط GitHub والتشغيل على الموبايل</h3>
-                <p class="text-[11px] text-slate-500">احفظ لينك الموقع المباشر لفتحه وإضافته للشاشة الرئيسية على الموبايل</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="space-y-3">
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">رابط الموقع المباشر (GitHub Pages URL)</label>
-              <input id="adminGhPagesUrl" type="url" dir="ltr" placeholder="https://username.github.io/safwat-food-erp/" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-left focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">رابط المستودع (GitHub Repo URL)</label>
-              <input id="adminGhRepoUrl" type="url" dir="ltr" placeholder="https://github.com/username/safwat-food-erp" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-left focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            </div>
-          </div>
-
-          <div class="flex flex-wrap gap-2 pt-1">
-            <button id="adminSaveGhBtn" type="button" class="py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold flex items-center gap-1.5 transition">
-              <i data-lucide="save" class="w-4 h-4"></i>
-              <span>حفظ روابط GitHub</span>
-            </button>
-            <button id="adminOpenGhBtn" type="button" class="py-2.5 px-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center gap-1.5 transition">
-              <i data-lucide="external-link" class="w-4 h-4"></i>
-              <span>فتح رابط الموبايل</span>
-            </button>
-            <button id="adminCopyGhBtn" type="button" class="py-2.5 px-3.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-bold flex items-center gap-1.5 transition">
-              <i data-lucide="copy" class="w-4 h-4"></i>
-              <span>نسخ الرابط</span>
-            </button>
-          </div>
-
-          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-900 space-y-1">
-            <div class="font-extrabold">طريقة التشغيل كتطبيق على الموبايل:</div>
-            <p class="leading-relaxed">ارفع الملف باسم <code class="bg-white px-1.5 py-0.5 rounded font-bold" dir="ltr">index.html</code> على GitHub Pages، وافتح الرابط من الموبايل ثم اضغط <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- One-Click SQL Setup Card for Supabase -->
-      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4 max-w-2xl">
+        <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
           <div>
-            <h3 class="font-extrabold text-slate-900 text-sm">كود إنشاء الجدول في Supabase (يُنفّذ مرة واحدة فقط في SQL Editor)</h3>
-            <p class="text-xs text-slate-500">انسخ الكود ده والصقه في Supabase &gt; SQL Editor واضغط Run عشان التفعيل المباشر يشتغل فوراً</p>
+            <h3 class="font-extrabold text-slate-900 text-base">حساب الشركة</h3>
+            <p class="text-[11px] text-slate-500" dir="ltr" id="adminAccountEmail">—</p>
           </div>
-          <button id="adminCopySqlBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 self-start sm:self-auto">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span>نسخ كود SQL</span>
-          </button>
         </div>
-        <pre id="adminSqlCode" dir="ltr" class="bg-slate-900 text-emerald-300 rounded-xl p-4 text-xs overflow-x-auto leading-relaxed">create table if not exists erp_store (
-  id text primary key,
-  data jsonb not null default '{}'::jsonb,
-  updated_at timestamptz not null default now()
-);
-alter table erp_store enable row level security;
-create policy "allow_all_erp" on erp_store for all using (true) with check (true);</pre>
+        <div class="flex flex-wrap gap-2">
+          <button id="adminPushSbBtn" type="button" class="py-2.5 px-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="cloud-upload" class="w-4 h-4"></i><span>حفظ على السحابة دلوقتي</span></button>
+          <button id="adminPullSbBtn" type="button" class="py-2.5 px-3.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-bold flex items-center gap-1.5"><i data-lucide="cloud-download" class="w-4 h-4"></i><span>تحديث من السحابة</span></button>
+          <button id="adminLogoutBtn" type="button" class="py-2.5 px-3.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold flex items-center gap-1.5"><i data-lucide="log-out" class="w-4 h-4"></i><span>تسجيل خروج</span></button>
+        </div>
+        <div id="adminSyncLog" class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-600 font-semibold">لم تتم المزامنة بعد.</div>
+        <p class="text-[11px] text-slate-500 leading-relaxed">لو اتنين اشتغلوا في نفس الوقت من جهازين، السيستم بيجمع شغلهم مع بعض. ونسخة قديمة من البيانات بتتحفظ تلقائياً كل نص ساعة على السحابة للرجوع ليها عند الحاجة.</p>
       </div>
     </section>
+
 
   </main>
 
@@ -820,7 +800,7 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
 
   <script>
     (function () {
-      const STORAGE_KEY = 'safwat_food_erp_v2';
+      const STORAGE_KEY = 'safwat_food_erp_v3';
       const CLOUD_CFG_KEY = 'safwat_food_erp_cloud_cfg_v1';
 
       // ==================== INITIAL SEED DATA ====================
@@ -885,42 +865,128 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
             }
           }
         } catch (e) {}
-        return getSeedData();
+        return getEmptyData();
       }
 
-      let cloudConfig = loadCloudConfig();
-      let cloudSyncTimer = null;
+      // ==================== CLOUD SYNC (Supabase, company login) ====================
+      const SB_URL = 'https://fryendobmdcktmxqelwg.supabase.co';
+      const SB_KEY = 'sb_publishable_avgGTHnFygy90nWxmT48oA_c8SfUzV3';
+      const SB_TABLE = 'food_store';
+      const SB_REC = 'main';
+      const BASE_KEY = STORAGE_KEY + '_base';
+      const DIRTY_KEY = STORAGE_KEY + '_dirty';
+      const LOCAL_BACKUP_KEY = STORAGE_KEY + '_local_backup';
+
+      let sb = null;
+      try {
+        sb = window.supabase.createClient(SB_URL, SB_KEY, {
+          auth: { persistSession: true, autoRefreshToken: true, storageKey: 'safwat_food_auth' }
+        });
+      } catch (e) { sb = null; }
+
+      let session = null;
+      let syncBase = loadBase();
+      let dirty = localStorage.getItem(DIRTY_KEY) === '1';
+      let pushing = false;
+      let pushAgain = false;
+      let pushTimer = null;
       let lastSyncTimeStr = '';
 
-      function loadCloudConfig() {
-        try {
-          const raw = localStorage.getItem(CLOUD_CFG_KEY);
-          if (raw) return JSON.parse(raw);
-        } catch (e) {}
-        return {
-          supabaseUrl: '',
-          supabaseKey: '',
-          tableName: 'erp_store',
-          recordId: 'safwat_food_main',
-          ghPagesUrl: '',
-          ghRepoUrl: '',
-          enabled: false
-        };
+      function clone(o) { return o === undefined ? undefined : JSON.parse(JSON.stringify(o)); }
+      function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+      function loadBase() {
+        try { const r = localStorage.getItem(BASE_KEY); if (r) return JSON.parse(r); } catch (e) {}
+        return { rev: 0, data: null };
       }
+      function saveBase() { try { localStorage.setItem(BASE_KEY, JSON.stringify(syncBase)); } catch (e) {} }
+      function setDirty(v) { dirty = v; try { localStorage.setItem(DIRTY_KEY, v ? '1' : '0'); } catch (e) {} }
+      function persistLocal() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+      function backupLocal() { try { localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(state)); } catch (e) {} }
+      function isValidState(d) { return Boolean(d && Array.isArray(d.products) && Array.isArray(d.clients)); }
+      function isSupabaseConfigured() { return Boolean(session); }
 
-      function saveCloudConfig() {
-        try {
-          localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudConfig));
-        } catch (e) {}
+      // ---- 3-way merge: keeps edits made on two devices at the same time ----
+      const DELTA_FIELDS = new Set(['stockCarton', 'stockBox']);
+      function mergeObj(base, local, remote) {
+        base = base || {}; local = local || {}; remote = remote || {};
+        const out = { ...remote };
+        const keys = new Set([...Object.keys(local), ...Object.keys(base)]);
+        keys.forEach(k => {
+          if (same(local[k], base[k])) return;
+          if (DELTA_FIELDS.has(k) && !same(remote[k], base[k])) {
+            out[k] = Number(remote[k] || 0) + Number(local[k] || 0) - Number(base[k] || 0);
+          } else if (local[k] === undefined) {
+            delete out[k];
+          } else {
+            out[k] = clone(local[k]);
+          }
+        });
+        return out;
       }
-
-      function isSupabaseConfigured() {
-        return Boolean(
-          cloudConfig.enabled &&
-          cloudConfig.supabaseUrl &&
-          cloudConfig.supabaseUrl.startsWith('https://') &&
-          cloudConfig.supabaseKey
-        );
+      function mergeList(base, local, remote) {
+        base = base || []; local = local || []; remote = remote || [];
+        const bMap = new Map(base.map(x => [x.id, x]));
+        const lMap = new Map(local.map(x => [x.id, x]));
+        const out = [];
+        const collisions = [];
+        const seen = new Set();
+        remote.forEach(r => {
+          seen.add(r.id);
+          const inB = bMap.has(r.id), inL = lMap.has(r.id);
+          if (inB && !inL) return;                       // deleted on this device
+          if (inB && inL) { out.push(mergeObj(bMap.get(r.id), lMap.get(r.id), r)); return; }
+          if (!inB && inL && !same(lMap.get(r.id), r)) collisions.push(clone(lMap.get(r.id)));
+          out.push(clone(r));
+        });
+        local.forEach(l => {
+          if (seen.has(l.id) || bMap.has(l.id)) return;  // already merged, or deleted on the other device
+          out.push(clone(l));
+        });
+        return { list: out, collisions };
+      }
+      function mergeSet(base, local, remote) {
+        base = base || []; local = local || []; remote = remote || [];
+        const removed = new Set(base.filter(x => !local.includes(x)));
+        const out = remote.filter(x => !removed.has(x));
+        local.forEach(x => { if (!base.includes(x) && !out.includes(x)) out.push(x); });
+        return out;
+      }
+      function mergeStates(base, local, remote) {
+        if (!base) return clone(remote);
+        const out = {};
+        const keys = new Set([...Object.keys(remote || {}), ...Object.keys(local || {})]);
+        let invoiceCollisions = [];
+        keys.forEach(k => {
+          const b = base[k], l = local[k], r = remote[k];
+          if (k === 'nextInvoiceNum') { out[k] = Math.max(Number(l || 1), Number(r || 1)); return; }
+          if (k === 'clientPrices') {
+            const o = { ...(r || {}) };
+            const ck = new Set([...Object.keys(l || {}), ...Object.keys(b || {})]);
+            ck.forEach(c => {
+              const bc = (b || {})[c], lc = (l || {})[c];
+              if (same(lc, bc)) return;
+              if (lc === undefined) delete o[c]; else o[c] = mergeObj(bc, lc, (r || {})[c]);
+            });
+            out[k] = o; return;
+          }
+          const sample = [...(l || []), ...(r || []), ...(b || [])][0];
+          if ((Array.isArray(l) || Array.isArray(r)) && sample && typeof sample === 'object') {
+            const m = mergeList(b, l, r);
+            out[k] = m.list;
+            if (k === 'invoices') invoiceCollisions = m.collisions;
+            return;
+          }
+          if (Array.isArray(l) || Array.isArray(r)) { out[k] = mergeSet(b, l, r); return; }
+          out[k] = same(l, b) ? clone(r) : clone(l);
+        });
+        // two devices issued the same invoice number: give this device's invoice the next free number
+        invoiceCollisions.forEach(inv => {
+          const yr = String(inv.date || todayStr()).slice(0, 4);
+          inv.id = `INV-${yr}-${String(out.nextInvoiceNum).padStart(3, '0')}`;
+          out.nextInvoiceNum += 1;
+          out.invoices.push(inv);
+        });
+        return out;
       }
 
       function updateSyncIndicators(statusType, message) {
@@ -929,130 +995,310 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
         const pill = document.getElementById('adminConnectionPill');
         const log = document.getElementById('adminSyncLog');
         if (!dot || !statusText || !pill || !log) return;
-
         if (statusType === 'connected') {
           dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-          statusText.textContent = 'متصل بـ Supabase ✓';
+          statusText.textContent = 'متزامن مع السحابة ✓';
           pill.className = 'px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold flex items-center gap-2 self-start sm:self-auto';
-          pill.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><span>متصل ومفعّل مع Supabase</span>`;
+          pill.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><span>متصل ومتزامن</span>`;
         } else if (statusType === 'syncing') {
           dot.className = 'w-2 h-2 rounded-full bg-sky-400 animate-pulse';
           statusText.textContent = 'جاري المزامنة...';
         } else if (statusType === 'error') {
           dot.className = 'w-2 h-2 rounded-full bg-rose-500';
-          statusText.textContent = 'خطأ في الربط السحابي';
+          statusText.textContent = 'مش متزامن (محفوظ على الجهاز)';
           pill.className = 'px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-extrabold flex items-center gap-2 self-start sm:self-auto';
-          pill.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span><span>تعذّر الاتصال بـ Supabase</span>`;
+          pill.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span><span>تعذّر الاتصال بالسحابة</span>`;
         } else {
           dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-          statusText.textContent = 'وضع محلي (غير مربوط)';
+          statusText.textContent = 'غير مسجل دخول';
           pill.className = 'px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-extrabold flex items-center gap-2 self-start sm:self-auto';
-          pill.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span><span>الحفظ المحلي فقط (غير متصل بـ Supabase)</span>`;
+          pill.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span><span>غير مسجل دخول</span>`;
         }
         if (message) log.textContent = message;
       }
 
+      function cloudErrorMsg(err) {
+        const code = err && (err.code || '');
+        if (code === '42501' || /row-level security/i.test(String(err && err.message))) {
+          return 'الحساب ده مش مسموح له بالدخول على بيانات الشركة.';
+        }
+        return 'تعذّر الاتصال بالسحابة — بياناتك محفوظة على الجهاز وهتترفع لوحدها لما النت يرجع.';
+      }
+
+      async function fetchRemote() {
+        const { data, error } = await sb.from(SB_TABLE).select('data,rev').eq('id', SB_REC).maybeSingle();
+        if (error) throw error;
+        return data;
+      }
+
+      function schedulePush(delay = 800) {
+        if (!session) return;
+        if (pushTimer) clearTimeout(pushTimer);
+        pushTimer = setTimeout(() => { pushStateToSupabase(true); }, delay);
+      }
+
       async function pushStateToSupabase(silent = false) {
-        if (!isSupabaseConfigured()) return false;
-        const baseUrl = cloudConfig.supabaseUrl.replace(/\/+$/, '');
-        const table = encodeURIComponent(cloudConfig.tableName || 'erp_store');
-        const recId = cloudConfig.recordId || 'safwat_food_main';
+        if (!session || !sb) return false;
+        if (pushing) { pushAgain = true; return false; }
+        pushing = true;
         updateSyncIndicators('syncing');
         try {
-          const res = await fetch(`${baseUrl}/rest/v1/${table}`, {
-            method: 'POST',
-            headers: {
-              'apikey': cloudConfig.supabaseKey,
-              'Authorization': `Bearer ${cloudConfig.supabaseKey}`,
-              'Content-Type': 'application/json',
-              'Prefer': 'resolution=merge-duplicates,return=minimal'
-            },
-            body: JSON.stringify({
-              id: recId,
-              data: state,
-              updated_at: new Date().toISOString()
-            })
-          });
-          if (!res.ok) {
-            const errTxt = await res.text().catch(() => '');
-            throw new Error(errTxt || `HTTP ${res.status}`);
+          for (let attempt = 0; attempt < 5; attempt++) {
+            const snapshot = clone(state);
+            const nextRev = (syncBase.rev || 0) + 1;
+            let ok = false;
+            if (!syncBase.rev) {
+              const { error } = await sb.from(SB_TABLE).insert({ id: SB_REC, data: snapshot, rev: 1, updated_at: new Date().toISOString() });
+              if (!error) ok = true; else if (error.code !== '23505') throw error;
+            } else {
+              const { data, error } = await sb.from(SB_TABLE)
+                .update({ data: snapshot, rev: nextRev, updated_at: new Date().toISOString() })
+                .eq('id', SB_REC).eq('rev', syncBase.rev).select('rev');
+              if (error) throw error;
+              ok = Array.isArray(data) && data.length === 1;
+            }
+            if (ok) {
+              syncBase = { rev: nextRev, data: snapshot };
+              saveBase();
+              if (same(snapshot, state)) setDirty(false); else pushAgain = true;
+              lastSyncTimeStr = new Date().toLocaleTimeString('ar-EG');
+              updateSyncIndicators('connected', `آخر حفظ على السحابة: ${lastSyncTimeStr}`);
+              if (!silent) showToast('تم حفظ البيانات على السحابة');
+              return true;
+            }
+            // someone saved from another device first: merge both and try again
+            const remote = await fetchRemote();
+            if (!remote || !isValidState(remote.data)) { syncBase = { rev: 0, data: null }; saveBase(); continue; }
+            if (!syncBase.data) { backupLocal(); state = normalizeState(clone(remote.data)); }
+            else state = normalizeState(mergeStates(syncBase.data, state, remote.data));
+            syncBase = { rev: remote.rev, data: clone(remote.data) };
+            saveBase();
+            persistLocal();
+            renderAll();
           }
-          lastSyncTimeStr = new Date().toLocaleTimeString('ar-EG');
-          updateSyncIndicators('connected', `آخر مزامنة ناجحة (رفع للسحابة): ${lastSyncTimeStr}`);
-          if (!silent) showToast('تم رفع البيانات ومزامنتها مع Supabase بنجاح');
-          return true;
+          throw new Error('too many conflicts');
         } catch (err) {
-          updateSyncIndicators('error', `تعذّر الرفع إلى Supabase: تأكد من الرابط والمفتاح وإنشاء الجدول.`);
-          if (!silent) showToast('تعذّر الرفع إلى Supabase — راجع الرابط أو نفّذ كود SQL أولاً', 'error');
+          updateSyncIndicators('error', cloudErrorMsg(err));
+          if (!silent) showToast(cloudErrorMsg(err), 'error');
           return false;
+        } finally {
+          pushing = false;
+          if (pushAgain) { pushAgain = false; schedulePush(1500); }
         }
       }
 
       async function pullStateFromSupabase(silent = false) {
-        if (!isSupabaseConfigured()) return false;
-        const baseUrl = cloudConfig.supabaseUrl.replace(/\/+$/, '');
-        const table = encodeURIComponent(cloudConfig.tableName || 'erp_store');
-        const recId = encodeURIComponent(cloudConfig.recordId || 'safwat_food_main');
+        if (!session || !sb) return false;
         updateSyncIndicators('syncing');
         try {
-          const res = await fetch(`${baseUrl}/rest/v1/${table}?id=eq.${recId}&select=data,updated_at`, {
-            method: 'GET',
-            headers: {
-              'apikey': cloudConfig.supabaseKey,
-              'Authorization': `Bearer ${cloudConfig.supabaseKey}`
-            }
-          });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const rows = await res.json();
-          lastSyncTimeStr = new Date().toLocaleTimeString('ar-EG');
-          if (Array.isArray(rows) && rows.length > 0 && rows[0].data && Array.isArray(rows[0].data.products)) {
-            state = rows[0].data;
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-            renderAll();
-            updateSyncIndicators('connected', `تم سحب أحدث نسخة من Supabase بنجاح (${lastSyncTimeStr})`);
-            if (!silent) showToast('تم سحب أحدث البيانات من Supabase بنجاح');
-          } else {
-            updateSyncIndicators('connected', `الاتصال سليم — لا توجد بيانات مرفوعة بعد؛ سيتم رفع بياناتك الحالية.`);
-            if (!silent) showToast('الاتصال بـ Supabase سليم! اضغط "رفع للسحابة" لحفظ بياناتك الحالية', 'info');
+          const remote = await fetchRemote();
+          if (!remote || !isValidState(remote.data)) {
+            // cloud is empty: upload this device's data as the first copy
+            syncBase = { rev: 0, data: null };
+            saveBase();
+            setDirty(true);
+            return await pushStateToSupabase(silent);
           }
+          if (syncBase.data && remote.rev === syncBase.rev) {
+            updateSyncIndicators('connected', lastSyncTimeStr ? `آخر مزامنة: ${lastSyncTimeStr}` : 'متصل ومتزامن');
+            if (dirty) schedulePush(200);
+            if (!silent) showToast('البيانات محدثة');
+            return true;
+          }
+          if (!syncBase.data) { if (dirty) backupLocal(); state = normalizeState(clone(remote.data)); }
+          else if (dirty) state = normalizeState(mergeStates(syncBase.data, state, remote.data));
+          else state = normalizeState(clone(remote.data));
+          syncBase = { rev: remote.rev, data: clone(remote.data) };
+          saveBase();
+          persistLocal();
+          renderAll();
+          lastSyncTimeStr = new Date().toLocaleTimeString('ar-EG');
+          updateSyncIndicators('connected', `تم تحديث البيانات من السحابة (${lastSyncTimeStr})`);
+          if (dirty) schedulePush(300);
+          if (!silent) showToast('تم تحديث البيانات من السحابة');
           return true;
         } catch (err) {
-          updateSyncIndicators('error', `فشل الاتصال بـ Supabase: تأكد من صحة Project URL و Anon Key وكود SQL.`);
-          if (!silent) showToast('فشل الاتصال بـ Supabase — تأكد من الرابط والمفتاح', 'error');
+          updateSyncIndicators('error', cloudErrorMsg(err));
+          if (!silent) showToast(cloudErrorMsg(err), 'error');
           return false;
         }
       }
 
-      function saveState() {
+      async function pollRemote() {
+        if (!session || !sb || pushing || document.hidden) return;
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const { data, error } = await sb.from(SB_TABLE).select('rev').eq('id', SB_REC).maybeSingle();
+          if (error) return;
+          if (data && data.rev !== syncBase.rev) pullStateFromSupabase(true);
+          else if (dirty) schedulePush(200);
         } catch (e) {}
-        if (isSupabaseConfigured()) {
-          if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
-          cloudSyncTimer = setTimeout(() => { pushStateToSupabase(true); }, 900);
-        }
+      }
+
+      function saveState() {
+        persistLocal();
+        setDirty(true);
+        schedulePush();
       }
 
       function renderAdminView() {
-        const sbUrl = document.getElementById('adminSbUrl');
-        if (!sbUrl) return;
-        if (document.activeElement !== sbUrl) sbUrl.value = cloudConfig.supabaseUrl || '';
-        const sbKey = document.getElementById('adminSbKey');
-        if (document.activeElement !== sbKey) sbKey.value = cloudConfig.supabaseKey || '';
-        const sbTable = document.getElementById('adminSbTable');
-        if (document.activeElement !== sbTable) sbTable.value = cloudConfig.tableName || 'erp_store';
-        const sbRec = document.getElementById('adminSbRecordId');
-        if (document.activeElement !== sbRec) sbRec.value = cloudConfig.recordId || 'safwat_food_main';
-        const ghPages = document.getElementById('adminGhPagesUrl');
-        if (document.activeElement !== ghPages) ghPages.value = cloudConfig.ghPagesUrl || '';
-        const ghRepo = document.getElementById('adminGhRepoUrl');
-        if (document.activeElement !== ghRepo) ghRepo.value = cloudConfig.ghRepoUrl || '';
+        const em = document.getElementById('adminAccountEmail');
+        if (em) em.textContent = session && session.user ? session.user.email : '—';
+        if (!session) updateSyncIndicators('local');
+        else if (!pushing) updateSyncIndicators(dirty ? 'syncing' : 'connected');
+      }
 
-        if (isSupabaseConfigured()) {
-          updateSyncIndicators('connected', lastSyncTimeStr ? `آخر مزامنة: ${lastSyncTimeStr}` : 'متصل ومفعّل مع Supabase');
-        } else {
-          updateSyncIndicators('local');
+
+      // ==================== STOCK COUNT (الجرد والمخزون) ====================
+      let stockBrandFilter = 'الكل';
+
+      function getEmptyData() {
+        const seed = getSeedData();
+        return {
+          brands: seed.brands,
+          products: seed.products.map(p => ({ ...p, defaultPriceBox: 0, defaultPriceCarton: 0, stockCarton: 0, stockBox: 0, lastCountDate: '' })),
+          clients: [],
+          clientPrices: {},
+          invoices: [],
+          clientPayments: [],
+          suppliers: seed.suppliers.map(s => ({ ...s, openingBalance: 0, openingDate: '', openingNote: '' })),
+          supplierTransactions: [],
+          stockLog: [],
+          nextInvoiceNum: 1
+        };
+      }
+
+      function normalizeState(s) {
+        if (!s || typeof s !== 'object') return getEmptyData();
+        ['brands', 'products', 'clients', 'invoices', 'clientPayments', 'suppliers', 'supplierTransactions', 'stockLog'].forEach(k => {
+          if (!Array.isArray(s[k])) s[k] = [];
+        });
+        if (!s.clientPrices || typeof s.clientPrices !== 'object') s.clientPrices = {};
+        if (!Number(s.nextInvoiceNum)) s.nextInvoiceNum = 1;
+        return s;
+      }
+
+      function stockText(p) {
+        const c = Number(p.stockCarton || 0), b = Number(p.stockBox || 0);
+        return `${c} كرتونة${b ? ` + ${b} علبة` : ''}`;
+      }
+
+      function renderStockSummary() {
+        const counted = state.products.filter(p => p.lastCountDate).length;
+        const cartons = state.products.reduce((s, p) => s + Number(p.stockCarton || 0), 0);
+        const boxes = state.products.reduce((s, p) => s + Number(p.stockBox || 0), 0);
+        const value = state.products.reduce((s, p) => s + Number(p.stockCarton || 0) * getProductDefaultPrice(p, 'كرتونة') + Number(p.stockBox || 0) * getProductDefaultPrice(p, 'علبة'), 0);
+        const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        set('stockSumCounted', `${counted} من ${state.products.length}`);
+        set('stockSumCartons', cartons.toLocaleString('ar-EG'));
+        set('stockSumBoxes', boxes.toLocaleString('ar-EG'));
+        set('stockSumValue', fmtMoney(value));
+      }
+
+      function renderStockView() {
+        const tabsWrap = document.getElementById('stockBrandTabs');
+        if (!tabsWrap) return;
+        renderStockSummary();
+        const body = document.getElementById('stockTableBody');
+        // don't redraw the table while someone is typing in it
+        if (body.contains(document.activeElement)) return;
+        const allBrands = ['الكل', ...state.brands];
+        tabsWrap.innerHTML = allBrands.map(b => `
+          <button type="button" data-stock-brand="${esc(b)}" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${stockBrandFilter === b ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${esc(b)}</button>`).join('');
+        const q = (document.getElementById('stockSearchInput').value || '').trim().toLowerCase();
+        const onlyUncounted = document.getElementById('stockOnlyUncounted').checked;
+        const filtered = state.products.filter(p => {
+          if (stockBrandFilter !== 'الكل' && p.brand !== stockBrandFilter) return false;
+          if (onlyUncounted && p.lastCountDate) return false;
+          if (q && !(`${p.name} ${p.brand}`.toLowerCase().includes(q))) return false;
+          return true;
+        });
+        const inp = (p, f, step, cls) => `<input type="number" inputmode="decimal" min="0" step="${step}" data-stock-prod="${p.id}" data-stock-field="${f}" value="${Number(p[f] || 0)}" class="w-20 sm:w-24 rounded-lg border ${cls} px-2 py-1.5 text-sm font-extrabold text-center" />`;
+        body.innerHTML = filtered.length ? filtered.map(p => `
+          <tr class="hover:bg-slate-50 ${p.lastCountDate ? '' : 'bg-amber-50/40'}">
+            <td class="px-3 py-2.5"><span class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-[11px] font-bold">${esc(p.brand)}</span></td>
+            <td class="px-3 py-2.5">
+              <div class="font-bold text-slate-800 text-sm">${esc(p.name)}</div>
+              <div class="text-[11px] ${p.lastCountDate ? 'text-emerald-700' : 'text-amber-700'} font-bold">${p.lastCountDate ? `اتجرد ${esc(p.lastCountDate)}` : 'لسه ما اتجردش'}</div>
+            </td>
+            <td class="px-2 py-2.5 text-center">${inp(p, 'stockCarton', 1, 'border-slate-300')}</td>
+            <td class="px-2 py-2.5 text-center">${inp(p, 'stockBox', 1, 'border-slate-300')}</td>
+            <td class="px-2 py-2.5 text-center">${inp(p, 'defaultPriceCarton', 0.5, 'border-emerald-300 bg-emerald-50/40')}</td>
+            <td class="px-2 py-2.5 text-center">${inp(p, 'defaultPriceBox', 0.5, 'border-sky-300 bg-sky-50/40')}</td>
+            <td class="px-2 py-2.5 text-center">
+              <button type="button" data-stock-in="${p.id}" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold whitespace-nowrap">+ وارد</button>
+            </td>
+          </tr>`).join('') : `<tr><td colspan="7" class="px-4 py-8 text-center text-slate-400">لا توجد أصناف مطابقة</td></tr>`;
+      }
+
+      function applyStockInput(input) {
+        const p = state.products.find(x => x.id === input.dataset.stockProd);
+        if (!p) return;
+        const f = input.dataset.stockField;
+        let v = Number(input.value);
+        if (input.value === '' || isNaN(v) || v < 0) { showToast('اكتب رقم صحيح (صفر أو أكتر)', 'error'); input.value = Number(p[f] || 0); return; }
+        if (f === 'stockCarton' || f === 'stockBox') v = Math.round(v);
+        if (Number(p[f] || 0) === v && (f.startsWith('default') || p.lastCountDate)) return;
+        const prev = Number(p[f] || 0);
+        p[f] = v;
+        if (f === 'stockCarton' || f === 'stockBox') {
+          p.lastCountDate = todayStr();
+          state.stockLog.push({ id: uid('sl'), date: todayStr(), at: new Date().toISOString(), productId: p.id, type: 'count', field: f, from: prev, to: v });
         }
+        saveState();
+        renderStockSummary();
+        const row = input.closest('tr');
+        if (row) row.classList.remove('bg-amber-50/40');
+      }
+
+      function openStockInModal(productId) {
+        const p = state.products.find(x => x.id === productId);
+        if (!p) return;
+        openModal(`إضافة وارد: ${esc(p.name)}`, `
+          <div class="space-y-3.5">
+            <p class="text-xs text-slate-500 font-semibold">المخزون الحالي: <span class="font-extrabold text-slate-800">${stockText(p)}</span></p>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">كراتين واردة</label>
+                <input id="stockInCarton" type="number" inputmode="numeric" min="0" step="1" value="0" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-extrabold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">علب واردة</label>
+                <input id="stockInBox" type="number" inputmode="numeric" min="0" step="1" value="0" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-extrabold" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">ملاحظة</label>
+              <input id="stockInNote" type="text" placeholder="مثلاً: توريد من الشركة" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold" />
+            </div>
+          </div>`, `
+          <button type="button" id="cancelStockInBtn" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold">إلغاء</button>
+          <button type="button" id="saveStockInBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">إضافة للمخزون</button>`, 'max-w-md');
+        document.getElementById('cancelStockInBtn').addEventListener('click', closeModal);
+        document.getElementById('saveStockInBtn').addEventListener('click', () => {
+          const c = Math.round(Number(document.getElementById('stockInCarton').value) || 0);
+          const b = Math.round(Number(document.getElementById('stockInBox').value) || 0);
+          if (c < 0 || b < 0 || (c === 0 && b === 0)) { showToast('اكتب عدد الوارد', 'error'); return; }
+          p.stockCarton = Number(p.stockCarton || 0) + c;
+          p.stockBox = Number(p.stockBox || 0) + b;
+          state.stockLog.push({ id: uid('sl'), date: todayStr(), at: new Date().toISOString(), productId: p.id, type: 'in', carton: c, box: b, note: document.getElementById('stockInNote').value.trim() });
+          saveState();
+          closeModal();
+          renderAll();
+          showToast(`تم إضافة الوارد — المخزون دلوقتي ${stockText(p)}`);
+        });
+      }
+
+      function deductInvoiceStock(inv) {
+        const short = [];
+        inv.items.forEach(it => {
+          const p = state.products.find(x => x.id === it.productId);
+          if (!p) return;
+          const f = it.unit === 'علبة' ? 'stockBox' : 'stockCarton';
+          p[f] = Number(p[f] || 0) - Number(it.qty || 0);
+          if (p[f] < 0) short.push(p.name);
+        });
+        inv.stockDeducted = true;
+        return short;
       }
 
       function copyTextSafe(text, successMsg) {
@@ -1635,7 +1881,7 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
           }
         });
 
-        const invId = `INV-2026-${String(state.nextInvoiceNum).padStart(3, '0')}`;
+        const invId = `INV-${String(date).slice(0, 4)}-${String(state.nextInvoiceNum).padStart(3, '0')}`;
         state.nextInvoiceNum += 1;
 
         const newInv = {
@@ -1653,8 +1899,10 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
           notes
         };
 
+        const shortStock = deductInvoiceStock(newInv);
         state.invoices.push(newInv);
         saveState();
+        if (shortStock.length) setTimeout(() => showToast(`تنبيه: المخزون بالسالب في: ${shortStock.join('، ')} — راجع الجرد`, 'warn'), 1200);
 
         // Reset draft
         draftItems = [];
@@ -1863,7 +2111,7 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
           return `
             <tr class="hover:bg-slate-50">
               <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-bold">${esc(p.brand)}</span></td>
-              <td class="px-4 py-3 font-bold text-slate-800">${esc(p.name)}</td>
+              <td class="px-4 py-3 font-bold text-slate-800">${esc(p.name)}<div class="text-[11px] font-bold ${Number(p.stockCarton||0) < 0 || Number(p.stockBox||0) < 0 ? 'text-rose-600' : 'text-slate-500'}">المخزون: ${stockText(p)}</div></td>
               <td class="px-4 py-3 font-extrabold text-sky-800">${fmtMoney(getProductDefaultPrice(p, 'علبة'))}</td>
               <td class="px-4 py-3 font-extrabold text-slate-900">${fmtMoney(getProductDefaultPrice(p, 'كرتونة'))}</td>
               <td class="px-4 py-3 text-xs font-bold text-emerald-700">${customCount > 0 ? `مثبت لـ ${customCount} عميل` : '—'}</td>
@@ -2710,11 +2958,11 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-bold text-slate-600 mb-1">سعر العلبة الافتراضي (ج.م) *</label>
-                <input id="prodPriceBoxInput" type="number" min="1" step="0.5" value="${prod ? getProductDefaultPrice(prod, 'علبة') : ''}" placeholder="مثلاً 100" class="w-full rounded-xl border border-sky-300 bg-sky-50/40 px-3 py-2.5 text-sm font-extrabold text-sky-900" />
+                <input id="prodPriceBoxInput" type="number" min="0" step="0.5" value="${prod ? getProductDefaultPrice(prod, 'علبة') : ''}" placeholder="مثلاً 100" class="w-full rounded-xl border border-sky-300 bg-sky-50/40 px-3 py-2.5 text-sm font-extrabold text-sky-900" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-600 mb-1">سعر الكرتونة الافتراضي (ج.م) *</label>
-                <input id="prodPriceCartonInput" type="number" min="1" step="0.5" value="${prod ? getProductDefaultPrice(prod, 'كرتونة') : ''}" placeholder="مثلاً 600" class="w-full rounded-xl border border-emerald-300 bg-emerald-50/40 px-3 py-2.5 text-sm font-extrabold text-emerald-900" />
+                <input id="prodPriceCartonInput" type="number" min="0" step="0.5" value="${prod ? getProductDefaultPrice(prod, 'كرتونة') : ''}" placeholder="مثلاً 600" class="w-full rounded-xl border border-emerald-300 bg-emerald-50/40 px-3 py-2.5 text-sm font-extrabold text-emerald-900" />
               </div>
             </div>
           </div>`;
@@ -2740,7 +2988,7 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
           const name = document.getElementById('prodNameInput').value.trim();
           const defaultPriceBox = Number(document.getElementById('prodPriceBoxInput').value);
           const defaultPriceCarton = Number(document.getElementById('prodPriceCartonInput').value);
-          if (!name || isNaN(defaultPriceBox) || defaultPriceBox <= 0 || isNaN(defaultPriceCarton) || defaultPriceCarton <= 0) {
+          if (!name || isNaN(defaultPriceBox) || defaultPriceBox < 0 || isNaN(defaultPriceCarton) || defaultPriceCarton < 0) {
             showToast('أدخل اسم الصنف وسعر العلبة والكرتونة بشكل صحيح', 'error');
             return;
           }
@@ -2750,7 +2998,7 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
             prod.defaultPriceBox = defaultPriceBox;
             prod.defaultPriceCarton = defaultPriceCarton;
           } else {
-            state.products.push({ id: uid('p'), brand, name, defaultPriceBox, defaultPriceCarton });
+            state.products.push({ id: uid('p'), brand, name, defaultPriceBox, defaultPriceCarton, stockCarton: 0, stockBox: 0, lastCountDate: '' });
           }
           saveState();
           closeModal();
@@ -2767,6 +3015,7 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
         renderClientsView();
         renderSuppliersView();
         renderProductsView();
+        renderStockView();
         renderAdminView();
         lucide.createIcons();
       }
@@ -3016,7 +3265,8 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
           try {
             const parsed = JSON.parse(ev.target.result);
             if (!Array.isArray(parsed.clients) || !Array.isArray(parsed.products)) throw new Error('invalid');
-            state = parsed;
+            if (!window.confirm('الاستعادة هتستبدل كل البيانات الحالية على كل الأجهزة. متأكد؟')) return;
+            state = normalizeState(parsed);
             saveState();
             renderAll();
             showToast('تم استعادة البيانات بنجاح');
@@ -3073,88 +3323,146 @@ create policy "allow_all_erp" on erp_store for all using (true) with check (true
         });
       });
 
-      // Admin & Cloud Sync events
-      document.getElementById('adminSaveActivateSbBtn').addEventListener('click', async () => {
-        const url = document.getElementById('adminSbUrl').value.trim();
-        const key = document.getElementById('adminSbKey').value.trim();
-        const tableName = document.getElementById('adminSbTable').value.trim() || 'erp_store';
-        const recordId = document.getElementById('adminSbRecordId').value.trim() || 'safwat_food_main';
-        if (!url.startsWith('https://') || !key) {
-          showToast('أدخل رابط Supabase (يبدأ بـ https://) ومفتاح Anon Key بشكل صحيح', 'error');
-          return;
-        }
-        cloudConfig.supabaseUrl = url;
-        cloudConfig.supabaseKey = key;
-        cloudConfig.tableName = tableName;
-        cloudConfig.recordId = recordId;
-        cloudConfig.enabled = true;
-        saveCloudConfig();
-        const ok = await pullStateFromSupabase(true);
-        if (ok) {
-          await pushStateToSupabase(false);
-        } else {
-          showToast('تم حفظ الإعدادات لكن تعذّر الاتصال — تأكد من تنفيذ كود SQL في Supabase', 'warn');
-        }
-      });
-
+      // Account & cloud sync events
       document.getElementById('adminPushSbBtn').addEventListener('click', () => {
-        if (!isSupabaseConfigured()) {
-          showToast('فعّل الربط المباشر أولاً بإدخال الرابط والمفتاح', 'warn');
-          return;
-        }
+        if (!session) { showToast('سجّل الدخول الأول', 'warn'); return; }
+        setDirty(true);
         pushStateToSupabase(false);
       });
-
       document.getElementById('adminPullSbBtn').addEventListener('click', () => {
-        if (!isSupabaseConfigured()) {
-          showToast('فعّل الربط المباشر أولاً بإدخال الرابط والمفتاح', 'warn');
-          return;
-        }
+        if (!session) { showToast('سجّل الدخول الأول', 'warn'); return; }
         pullStateFromSupabase(false);
       });
-
-      document.getElementById('adminDisconnectSbBtn').addEventListener('click', () => {
-        cloudConfig.enabled = false;
-        saveCloudConfig();
-        updateSyncIndicators('local', 'تم فصل الربط السحابي — النظام يعمل الآن بالحفظ المحلي.');
-        showToast('تم فصل الربط السحابي', 'info');
+      document.getElementById('adminLogoutBtn').addEventListener('click', async () => {
+        if (dirty && session) {
+          const ok = await pushStateToSupabase(true);
+          if (!ok && !window.confirm('فيه تعديلات لسه ما اترفعتش على السحابة وهتضيع لو خرجت. تخرج برضه؟')) return;
+        }
+        try { await sb.auth.signOut(); } catch (e) {}
+        [STORAGE_KEY, BASE_KEY, DIRTY_KEY, LOCAL_BACKUP_KEY].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+        syncBase = { rev: 0, data: null };
+        setDirty(false);
+        state = getEmptyData();
+        draftItems = [];
+        showLogin();
+        renderAll();
       });
 
-      document.getElementById('adminSaveGhBtn').addEventListener('click', () => {
-        cloudConfig.ghPagesUrl = document.getElementById('adminGhPagesUrl').value.trim();
-        cloudConfig.ghRepoUrl = document.getElementById('adminGhRepoUrl').value.trim();
-        saveCloudConfig();
-        showToast('تم حفظ روابط GitHub بنجاح');
+      // Stock count events
+      document.getElementById('stockBrandTabs').addEventListener('click', e => {
+        const b = e.target.closest('[data-stock-brand]');
+        if (b) { stockBrandFilter = b.dataset.stockBrand; renderStockView(); }
+      });
+      document.getElementById('stockSearchInput').addEventListener('input', renderStockView);
+      document.getElementById('stockOnlyUncounted').addEventListener('change', renderStockView);
+      document.getElementById('stockTableBody').addEventListener('change', e => {
+        const inp = e.target.closest('[data-stock-field]');
+        if (inp) applyStockInput(inp);
+      });
+      document.getElementById('stockTableBody').addEventListener('keydown', e => {
+        if (e.key === 'Enter' && e.target.matches('[data-stock-field]')) e.target.blur();
+      });
+      document.getElementById('stockTableBody').addEventListener('click', e => {
+        const b = e.target.closest('[data-stock-in]');
+        if (b) openStockInModal(b.dataset.stockIn);
       });
 
-      document.getElementById('adminOpenGhBtn').addEventListener('click', () => {
-        const url = document.getElementById('adminGhPagesUrl').value.trim() || cloudConfig.ghPagesUrl;
-        if (!url || !url.startsWith('https://')) {
-          showToast('أدخل رابط GitHub Pages (يبدأ بـ https://) أولاً', 'warn');
+      // Login
+      function showLogin() {
+        session = null;
+        document.getElementById('loginOverlay').classList.remove('hidden');
+        updateSyncIndicators('local');
+      }
+      async function onSignedIn(s) {
+        session = s;
+        document.getElementById('loginOverlay').classList.add('hidden');
+        renderAll();
+        await pullStateFromSupabase(true);
+      }
+      document.getElementById('loginForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const errEl = document.getElementById('loginError');
+        errEl.classList.add('hidden');
+        if (!sb) { errEl.textContent = 'تعذّر تحميل الربط بالسحابة — تأكد من النت وافتح الصفحة تاني.'; errEl.classList.remove('hidden'); return; }
+        const btn = document.getElementById('loginBtn');
+        btn.disabled = true; btn.textContent = 'جاري الدخول...';
+        const { data, error } = await sb.auth.signInWithPassword({
+          email: document.getElementById('loginEmail').value.trim(),
+          password: document.getElementById('loginPassword').value
+        });
+        btn.disabled = false; btn.textContent = 'دخول';
+        if (error || !data.session) {
+          errEl.textContent = /invalid/i.test(String(error && error.message)) ? 'الإيميل أو الباسورد غلط.' : 'تعذّر الدخول — تأكد من النت وحاول تاني.';
+          errEl.classList.remove('hidden');
           return;
         }
-        window.open(url, '_blank', 'noopener');
+        document.getElementById('loginPassword').value = '';
+        onSignedIn(data.session);
       });
 
-      document.getElementById('adminCopyGhBtn').addEventListener('click', () => {
-        const url = document.getElementById('adminGhPagesUrl').value.trim() || cloudConfig.ghPagesUrl;
-        if (!url) {
-          showToast('أدخل رابط GitHub Pages أولاً', 'warn');
+
+      // One-time company account setup
+      document.getElementById('showSetupBtn').addEventListener('click', () => {
+        document.getElementById('loginForm').classList.add('hidden');
+        document.getElementById('setupForm').classList.remove('hidden');
+      });
+      document.getElementById('backToLoginBtn').addEventListener('click', () => {
+        document.getElementById('setupForm').classList.add('hidden');
+        document.getElementById('loginForm').classList.remove('hidden');
+      });
+      document.getElementById('setupForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const errEl = document.getElementById('setupError');
+        const showErr = t => { errEl.textContent = t; errEl.classList.remove('hidden'); };
+        errEl.classList.add('hidden');
+        if (!sb) { showErr('تعذّر تحميل الربط بالسحابة — تأكد من النت وافتح الصفحة تاني.'); return; }
+        const code = document.getElementById('setupCode').value.trim();
+        const email = document.getElementById('setupEmail').value.trim();
+        const pw = document.getElementById('setupPassword').value;
+        if (pw !== document.getElementById('setupPassword2').value) { showErr('الباسوردين مش زي بعض.'); return; }
+        if (pw.length < 8) { showErr('الباسورد لازم يكون 8 حروف أو أرقام على الأقل.'); return; }
+        const btn = document.getElementById('setupBtn');
+        btn.disabled = true; btn.textContent = 'جاري الإنشاء...';
+        const { data, error } = await sb.rpc('food_setup_company', { p_code: code, p_email: email, p_password: pw });
+        btn.disabled = false; btn.textContent = 'إنشاء الحساب والدخول';
+        const msgs = {
+          done: 'حساب الشركة اتعمل قبل كده. ادخل بيه من شاشة الدخول.',
+          locked: 'الكود اتكتب غلط كذا مرة واتقفل. كلّم المسؤول عن السيستم.',
+          bad_code: 'كود التفعيل غلط.',
+          bad_email: 'الإيميل مكتوب غلط.',
+          short: 'الباسورد لازم يكون 8 حروف أو أرقام على الأقل.',
+          exists: 'الإيميل ده مستخدم في حساب تاني. استخدم إيميل مختلف.'
+        };
+        if (error || data !== 'ok') { showErr(error ? 'تعذّر الاتصال — تأكد من النت وحاول تاني.' : (msgs[data] || 'حصلت مشكلة، حاول تاني.')); return; }
+        const res = await sb.auth.signInWithPassword({ email, password: pw });
+        ['setupPassword', 'setupPassword2', 'setupCode'].forEach(id => { document.getElementById(id).value = ''; });
+        if (res.error || !res.data.session) {
+          document.getElementById('backToLoginBtn').click();
+          document.getElementById('loginEmail').value = email;
           return;
         }
-        copyTextSafe(url, 'تم نسخ رابط الموبايل المباشر');
-      });
-
-      document.getElementById('adminCopySqlBtn').addEventListener('click', () => {
-        const sql = document.getElementById('adminSqlCode').textContent;
-        copyTextSafe(sql, 'تم نسخ كود SQL — الصقه في Supabase SQL Editor واضغط Run');
+        document.getElementById('setupForm').classList.add('hidden');
+        document.getElementById('loginForm').classList.remove('hidden');
+        onSignedIn(res.data.session);
       });
 
       // Boot
+      state = normalizeState(state);
       renderAll();
-      if (isSupabaseConfigured()) {
-        pullStateFromSupabase(true);
+      if (!sb) {
+        showLogin();
+      } else {
+        sb.auth.getSession().then(({ data }) => {
+          if (data && data.session) onSignedIn(data.session); else showLogin();
+        }).catch(() => showLogin());
+        sb.auth.onAuthStateChange((event, s) => {
+          if (event === 'SIGNED_OUT') showLogin();
+          else if (s) session = s;
+        });
       }
+      setInterval(pollRemote, 15000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) pollRemote(); });
+      window.addEventListener('online', () => schedulePush(300));
     })();
   </script>
 </body>
